@@ -2,21 +2,19 @@
 
 Static landing page for **https://mobilesg.org/** — publisher identity + list of apps.
 
-**Git:** this folder is the working tree for:
+**Git:** this folder is the working tree. One remote, one live host.
 
-| Remote | Repo | Role |
-|--------|------|------|
-| **`origin`** | [`chachean/mobilesg`](https://github.com/chachean/mobilesg) | Canonical source (`main`) |
-| **`pages`** | [`mobileatsg/mobileatsg.github.io`](https://github.com/mobileatsg/mobileatsg.github.io) | Legacy GitHub Pages mirror (optional) |
+| | |
+|--|--|
+| **`origin`** | [`chachean/mobilesg`](https://github.com/chachean/mobilesg) — canonical `main` |
+| **Live site** | **https://mobilesg.org/** — Cloudflare Pages from `origin` |
+| **Do not use** | `mobileatsg.github.io` (retired). There is no GitHub repo named `mobilesg.org`. |
 
 ```bash
-git push origin main          # primary
-git push pages main           # keep github.io in sync if still used
+git push origin main
 ```
 
 SSH: `origin` uses host alias **`github.com-chachean`** (`~/.ssh/id_github` → user **chachean**). Default `github.com` key is **mobileatsg** (org), which cannot see private `chachean/*` repos.
-
-Point **Cloudflare Pages** at **`chachean/mobilesg`** when you cut over from `mobileatsg.github.io`.
 
 ## Shared catalog (source of truth)
 
@@ -225,7 +223,7 @@ python3 -m http.server 8080
 
 ## Privacy policies (same repo — no extra Pages project)
 
-Each app’s live policy is **`{slug}/index.html`** in **this** folder. One public site, one repo (`mobileatsg/mobileatsg.github.io`).
+Each app’s live policy is **`{slug}/index.html`** in **this** folder. One public site: **https://mobilesg.org/** from `chachean/mobilesg`.
 
 | Slug folder | Public URL |
 |-------------|------------|
@@ -244,19 +242,20 @@ Each app’s live policy is **`{slug}/index.html`** in **this** folder. One publ
 
 Do **not** create a new GitHub repo or Pages site per app.
 
-## Deploy to GitHub Pages
+## Deploy (Cloudflare Pages → mobilesg.org)
 
-Target: **`mobileatsg/mobileatsg.github.io`**.
+Push `main` to **`origin`**. Cloudflare Pages builds from `chachean/mobilesg`. Do not push `mobileatsg.github.io`.
 
-1. Copy **contents** of this `website/` folder to the **repo root**:
-   - `index.html`
-   - `more-apps.json`
-   - `assets/…`
-   - `{slug}/index.html` (privacy pages)
-2. Confirm:
-   - https://mobilesg.org/
-   - https://mobilesg.org/more-apps.json
-   - https://mobilesg.org/{slug}/
+```bash
+git push origin main
+```
+
+Confirm:
+
+- https://mobilesg.org/
+- https://mobilesg.org/more-apps.json
+- https://mobilesg.org/{slug}/
+- https://mobilesg.org/apps/{id}/
 
 ---
 
