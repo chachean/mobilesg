@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-09-30",
+  "updatedAt": "2026-10-01",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -603,7 +603,7 @@
       "blurb": "Number-path puzzle — clear numbered pieces and cores in order. Chapters, Beginner path, weekly Challenge ranking.",
       "category": "Games · Puzzle",
       "status": {
-        "android": "InProcess",
+        "android": "Published",
         "ios": "InProcess"
       },
       "platforms": [
