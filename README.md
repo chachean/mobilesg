@@ -139,7 +139,7 @@ In-app: use the app’s UI language (`en` / `zh-Hans` only for this catalog).
 | `iconPath` | string | Relative path (for website) |
 | `sortOrder` | number | Ascending |
 | `enabled` | bool | `false` hides without deleting (website + in-app) |
-| `showInMobileApp` | bool | **Optional.** `false` = hide from **in-app** More apps only; website still shows. **Missing ⇒ `true`** (backward compatible; do not bump `schemaVersion`) |
+| `showInMobileApp` | bool | **Default `true`.** Omit the field, or set `true`, so the app is eligible for in-app More apps. Set `false` only to hide it from the in-app list; the website still shows it. When more than **10** apps would show in-app on a platform, review the list before adding another. Do not bump `schemaVersion` for this. |
 | `featured` | bool | Optional highlight / soft-promo pick |
 
 ### `status` (per platform)

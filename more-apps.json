@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-01",
+  "updatedAt": "2026-10-07",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -611,7 +611,7 @@
         "ios"
       ],
       "enabled": true,
-      "showInMobileApp": false,
+      "showInMobileApp": true,
       "featured": false,
       "sortOrder": 90,
       "androidPackage": "com.mobilesg.axiom",
@@ -651,6 +651,55 @@
       "featureGraphicPath": "assets/apps/feature/axiom.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/axiom.png",
       "ogImageUrl": "https://mobilesg.org/assets/apps/feature/axiom.png"
+    },
+    {
+      "id": "parkingescape",
+      "name": "Parking Escape",
+      "blurb": "Slide the cars and clear the exit. Campaign boards, a garage of cars, and a weekly challenge.",
+      "category": "Games · Puzzle",
+      "status": {
+        "android": "InProcess",
+        "ios": "InProcess"
+      },
+      "platforms": ["android", "ios"],
+      "enabled": true,
+      "showInMobileApp": true,
+      "featured": false,
+      "sortOrder": 100,
+      "androidPackage": "com.mobilesg.parkingescape",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.parkingescape",
+      "bundleId": "com.mobilesg.parkingescape",
+      "iosAppStoreId": "6820156978",
+      "appStoreUrl": "https://apps.apple.com/app/id6820156978",
+      "privacyUrl": "/parkingescape/",
+      "iconUrl": "https://mobilesg.org/assets/apps/parkingescape.png",
+      "iconPath": "assets/apps/parkingescape.png",
+      "shareUrl": "/apps/parkingescape/",
+      "highlights": [
+        "Slide cars until the exit is clear",
+        "Campaign boards with stars for your best clear",
+        "Garage of cars you unlock as you clear levels",
+        "Weekly challenge and a public ranking",
+        "Lives, undo, reset, and hints — watch an ad to recover a life",
+        "English and Simplified Chinese",
+        "Free with ads — no account"
+      ],
+      "locales": {
+        "zh-Hans": {
+          "name": "Parking Escape",
+          "blurb": "滑动车辆，清空出口。关卡、车库，以及每周挑战。",
+          "category": "游戏 · 益智",
+          "highlights": [
+            "滑动车辆，直到出口清空",
+            "关卡用星星记录最佳通关",
+            "通关解锁车库里的车",
+            "每周挑战与公开排行",
+            "生命、撤销、重置和提示 — 可看广告恢复一条生命",
+            "英文与简体中文",
+            "免费含广告 — 无需账号"
+          ]
+        }
+      }
     }
   ]
 }
