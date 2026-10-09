@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-07",
+  "updatedAt": "2026-10-09",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -699,7 +699,10 @@
             "免费含广告 — 无需账号"
           ]
         }
-      }
+      },
+      "featureGraphicPath": "assets/apps/feature/parkingescape.png",
+      "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/parkingescape.png",
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/parkingescape.png"
     }
   ]
 }
