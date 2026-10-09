@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-09",
+  "updatedAt": "2026-10-10",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -703,6 +703,55 @@
       "featureGraphicPath": "assets/apps/feature/parkingescape.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/parkingescape.png",
       "ogImageUrl": "https://mobilesg.org/assets/apps/feature/parkingescape.png"
+    },
+    {
+      "id": "thinkbuddy",
+      "name": "Think Buddy",
+      "blurb": "Short thinking nests and a math picnic for kids.",
+      "category": "Games · Puzzle",
+      "status": {
+        "android": "InProcess",
+        "ios": "InProcess"
+      },
+      "platforms": ["android", "ios"],
+      "enabled": true,
+      "showInMobileApp": true,
+      "featured": false,
+      "sortOrder": 110,
+      "androidPackage": "com.mobilesg.thinkbuddy",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.thinkbuddy",
+      "bundleId": "com.mobilesg.thinkbuddy",
+      "iosAppStoreId": null,
+      "appStoreUrl": null,
+      "privacyUrl": "/thinkbuddy/",
+      "iconUrl": "https://mobilesg.org/assets/apps/thinkbuddy.png",
+      "iconPath": "assets/apps/thinkbuddy.png",
+      "shareUrl": "/apps/thinkbuddy/",
+      "highlights": [
+        "Think nests: walk home, find the odd one, follow a pattern, balance a seesaw, and more",
+        "Each world teaches one idea, with no timer",
+        "Math nests: share cookies, make ten, double, and split — no lives",
+        "Think nests start with five lives; a life returns about every 30 minutes",
+        "Watch an optional ad for two lives",
+        "English and Simplified Chinese",
+        "Free with ads — no account and no in-app purchase"
+      ],
+      "locales": {
+        "zh-Hans": {
+          "name": "Think Buddy",
+          "blurb": "给孩子的短思考巢和数学野餐。",
+          "category": "游戏 · 益智",
+          "highlights": [
+            "思考巢：走回家、找不同、看规律、平衡跷跷板等",
+            "每个世界只教一个想法，没有计时",
+            "数学巢：分饼干、凑十、加倍、拆分 — 不扣生命",
+            "思考巢从五条生命开始，大约每 30 分钟恢复一条",
+            "可看一条广告恢复两条生命",
+            "英文与简体中文",
+            "免费含广告 — 无需账号，无内购"
+          ]
+        }
+      }
     }
   ]
 }
