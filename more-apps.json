@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-10",
+  "updatedAt": "2026-10-11",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -658,7 +658,7 @@
       "blurb": "Slide the cars and clear the exit. Campaign boards, a garage of cars, and a weekly challenge.",
       "category": "Games · Puzzle",
       "status": {
-        "android": "InProcess",
+        "android": "Published",
         "ios": "InProcess"
       },
       "platforms": ["android", "ios"],
