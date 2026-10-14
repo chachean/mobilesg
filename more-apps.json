@@ -256,7 +256,7 @@
     {
       "id": "mathbuddy",
       "name": "Math Buddy Kids",
-      "blurb": "Daily math for ages 5–9. Lessons, teaching videos, and mini games. English and 中文.",
+      "blurb": "Kids math ages 5–12 · daily practice, videos & mini games · EN & 中文",
       "category": "Education",
       "status": {
         "ios": "InProcess",
@@ -272,7 +272,7 @@
       "locales": {
         "zh-Hans": {
           "name": "数学小伙伴",
-          "blurb": "每日数学，适合 5–9 岁。课程、教学视频和小游戏。支持英文与中文。",
+          "blurb": "5–12岁数学练习 · 每日练习、教学影片与小游戏 · 中英双语",
           "category": "教育",
           "tags": [
             "儿童 · 家庭"
