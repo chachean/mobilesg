@@ -999,8 +999,8 @@
             comingSoon: hasAndroid && androidStatus === "InProcess"
           }) +
           (app.privacyUrl
-            ? '<a class="btn ghost" href="' + esc(resolveUrl(app.privacyUrl)) + '">' + esc(t("privacy")) + "</a>"
-            : '<span class="btn ghost disabled" aria-disabled="true">' + esc(t("privacy")) + "</span>");
+            ? '<a class="btn primary" href="' + esc(resolveUrl(app.privacyUrl)) + '">' + esc(t("privacy")) + "</a>"
+            : '<span class="btn disabled" aria-disabled="true">' + esc(t("privacy")) + "</span>");
 
         var dataStatus = [
           hasIos && iosStatus ? "ios:" + iosStatus : "ios:na",
