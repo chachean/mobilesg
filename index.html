@@ -990,11 +990,11 @@
         }
         // No separate "App page" button (keeps actions on one row). Icon + title open the share card.
         var actions =
-          storeBtn(t("appStore"), appStore, iosClickable, false, {
+          storeBtn(t("appStore"), appStore, iosClickable, iosClickable, {
             hide: !hasIos,
             comingSoon: hasIos && iosStatus === "InProcess"
           }) +
-          storeBtn(t("googlePlay"), play, androidClickable, true, {
+          storeBtn(t("googlePlay"), play, androidClickable, androidClickable, {
             hide: !hasAndroid,
             comingSoon: hasAndroid && androidStatus === "InProcess"
           }) +
