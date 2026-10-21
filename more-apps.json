@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-10-21",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -662,7 +662,7 @@
       "category": "Games · Puzzle",
       "status": {
         "android": "Published",
-        "ios": "InProcess"
+        "ios": "Published"
       },
       "platforms": ["android", "ios"],
       "enabled": true,
