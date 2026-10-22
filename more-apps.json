@@ -755,6 +755,54 @@
           ]
         }
       }
+    },
+    {
+      "id": "writingbuddy",
+      "name": "Writing Buddy",
+      "blurb": "Handwriting practice for kids. Letters, numbers, and words. English and 中文.",
+      "category": "Education",
+      "status": {
+        "ios": "InProcess"
+      },
+      "platforms": ["ios"],
+      "tags": ["Kids · Family"],
+      "locales": {
+        "zh-Hans": {
+          "name": "写写伙伴",
+          "blurb": "给孩子的写字练习。字母、数字和词语。中英双语。",
+          "category": "教育",
+          "tags": ["儿童 · 家庭"],
+          "highlights": [
+            "大写 A–Z 与小写 a–z 笔顺",
+            "数字 0–10",
+            "英文 One 到 Ten，中文一到十",
+            "家长可添加自己的词",
+            "笔顺指南",
+            "英文与简体中文",
+            "书写留在设备上 — 无需账号"
+          ]
+        }
+      },
+      "bundleId": "com.mobilesg.writingbuddy",
+      "iosAppStoreId": null,
+      "appStoreUrl": null,
+      "privacyUrl": "/writingbuddy/",
+      "iconUrl": "https://mobilesg.org/assets/apps/writingbuddy.png",
+      "iconPath": "assets/apps/writingbuddy.png",
+      "sortOrder": 120,
+      "enabled": true,
+      "showInMobileApp": true,
+      "featured": false,
+      "shareUrl": "/apps/writingbuddy/",
+      "highlights": [
+        "Uppercase A–Z and lowercase a–z stroke order",
+        "Numbers 0–10",
+        "English words One through Ten, and Chinese 一 through 十",
+        "Parents can add their own words",
+        "Stroke guide",
+        "English and Simplified Chinese",
+        "Writing stays on the device — no account"
+      ]
     }
   ]
 }
