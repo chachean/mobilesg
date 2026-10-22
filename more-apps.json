@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-21",
+  "updatedAt": "2026-10-22",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -607,7 +607,7 @@
       "category": "Games · Puzzle",
       "status": {
         "android": "Published",
-        "ios": "InProcess"
+        "ios": "Published"
       },
       "platforms": [
         "android",
@@ -620,8 +620,8 @@
       "androidPackage": "com.mobilesg.axiom",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.axiom",
       "bundleId": "com.mobilesg.axiom",
-      "iosAppStoreId": null,
-      "appStoreUrl": null,
+      "iosAppStoreId": "6812430043",
+      "appStoreUrl": "https://apps.apple.com/app/id6812430043",
       "privacyUrl": "/axiom/",
       "iconUrl": "https://mobilesg.org/assets/apps/axiom.png",
       "iconPath": "assets/apps/axiom.png",
