@@ -185,6 +185,40 @@
       color: var(--muted);
       font-size: 0.92rem;
     }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      margin: -0.35rem 0 1.1rem;
+    }
+    .filters [role="group"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .filters button {
+      appearance: none;
+      cursor: pointer;
+      font: inherit;
+      display: inline-flex;
+      align-items: center;
+      background: var(--chip);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+    }
+    .filters button[aria-pressed="true"] {
+      color: #cfe8fb;
+      border-color: #355a78;
+      background: rgba(91, 159, 212, 0.18);
+    }
+    .filters button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     /* Grid — multi-column app cards */
     .grid {
@@ -567,6 +601,18 @@
         <h2 id="apps-title" data-i18n="appsTitle">Our apps</h2>
         <span class="count" id="app-count">…</span>
       </div>
+      <div class="filters" id="app-filters">
+        <div role="group" data-i18n-aria="filterPlatform">
+          <button type="button" data-filter="platform" data-value="all" aria-pressed="true" data-i18n="filterAll">All</button>
+          <button type="button" data-filter="platform" data-value="ios" aria-pressed="false">iOS</button>
+          <button type="button" data-filter="platform" data-value="android" aria-pressed="false">Android</button>
+        </div>
+        <div role="group" data-i18n-aria="filterStatus">
+          <button type="button" data-filter="status" data-value="all" aria-pressed="true" data-i18n="filterAnyStatus">Any status</button>
+          <button type="button" data-filter="status" data-value="Published" aria-pressed="false" data-i18n="statusPublished">Published</button>
+          <button type="button" data-filter="status" data-value="InProcess" aria-pressed="false" data-i18n="statusInProcess">In process</button>
+        </div>
+      </div>
       <div id="apps-status" class="status" role="status" data-i18n="loadingApps">Loading apps…</div>
       <div class="grid" id="apps-grid" hidden></div>
     </section>
@@ -629,6 +675,8 @@
       var gridEl = document.getElementById("apps-grid");
       var catalogCache = null;
       var currentLocale = "en";
+      var platformFilter = "all";
+      var statusFilter = "all";
 
       yearEl.textContent = String(new Date().getFullYear());
 
@@ -659,6 +707,11 @@
           footerLegal: "App Store & Google Play are trademarks of their respective owners.",
           appCountOne: "1 app",
           appCountMany: "{n} apps",
+          filterPlatform: "Platform",
+          filterStatus: "Status",
+          filterAll: "All",
+          filterAnyStatus: "Any status",
+          filterNone: "No apps match this filter.",
           statusPublished: "Published",
           statusInProcess: "In process",
           notAvailable: "Not available",
@@ -701,6 +754,11 @@
           footerLegal: "App Store 与 Google Play 为其各自所有者的商标。",
           appCountOne: "1 个应用",
           appCountMany: "{n} 个应用",
+          filterPlatform: "平台",
+          filterStatus: "状态",
+          filterAll: "全部",
+          filterAnyStatus: "任何状态",
+          filterNone: "没有符合的应用。",
           statusPublished: "已上架",
           statusInProcess: "开发中",
           notAvailable: "暂无",
@@ -790,6 +848,10 @@
           var key = el.getAttribute("data-i18n-html");
           if (key) el.innerHTML = t(key);
         });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-aria");
+          if (key) el.setAttribute("aria-label", t(key));
+        });
         document.title = t("title");
         var meta = document.querySelector('meta[name="description"]');
         if (meta) meta.setAttribute("content", t("metaDescription"));
@@ -851,6 +913,16 @@
 
       function statusChipClass(status) {
         return status === "InProcess" ? "chip status-inprocess" : "chip status-published";
+      }
+
+      function matchesFilter(app) {
+        var plats = platformsOf(app);
+        if (platformFilter !== "all" && plats.indexOf(platformFilter) === -1) return false;
+        if (statusFilter === "all") return true;
+        if (platformFilter !== "all") return statusForPlatform(app, platformFilter) === statusFilter;
+        return plats.some(function (p) {
+          return statusForPlatform(app, p) === statusFilter;
+        });
       }
 
       function anyStatusAllowed(app, allow) {
@@ -1093,7 +1165,8 @@
         var apps = (catalog.apps || [])
           .filter(function (a) {
             if (!a || a.enabled === false) return false;
-            return anyStatusAllowed(a, allow);
+            if (!anyStatusAllowed(a, allow)) return false;
+            return matchesFilter(a);
           })
           .slice()
           .sort(function (a, b) {
@@ -1102,8 +1175,14 @@
 
         applyPublisher(catalog);
         gridEl.innerHTML = apps.map(renderApp).join("");
-        gridEl.hidden = false;
-        statusEl.hidden = true;
+        gridEl.hidden = apps.length === 0;
+        if (apps.length === 0) {
+          statusEl.className = "status";
+          statusEl.hidden = false;
+          statusEl.textContent = t("filterNone");
+        } else {
+          statusEl.hidden = true;
+        }
         countEl.textContent =
           apps.length === 1
             ? t("appCountOne")
@@ -1142,6 +1221,20 @@
         resizeTimer = setTimeout(function () {
           if (!gridEl.hidden) setupBlurbToggles(gridEl);
         }, 150);
+      });
+
+      document.getElementById("app-filters").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-filter]");
+        if (!btn) return;
+        var kind = btn.getAttribute("data-filter");
+        var value = btn.getAttribute("data-value");
+        if (kind === "platform") platformFilter = value;
+        else if (kind === "status") statusFilter = value;
+        else return;
+        btn.parentElement.querySelectorAll("button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        if (catalogCache) renderCatalog(catalogCache);
       });
 
       document.querySelectorAll(".lang-switch button").forEach(function (btn) {
