@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-22",
+  "updatedAt": "2026-10-28",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -802,6 +802,51 @@
         "Stroke guide",
         "English and Simplified Chinese",
         "Writing stays on the device — no account"
+      ]
+    },
+    {
+      "id": "paintedpair",
+      "name": "Painted Pair",
+      "blurb": "Two paintings. Find every difference.",
+      "category": "Games · Puzzle",
+      "status": {
+        "ios": "Published",
+        "android": "InProcess"
+      },
+      "platforms": ["ios", "android"],
+      "tags": ["Puzzle"],
+      "locales": {
+        "zh-Hans": {
+          "name": "成对画",
+          "blurb": "两幅画，找出每一处不同。",
+          "category": "游戏 · 益智",
+          "tags": ["益智"],
+          "highlights": [
+            "两幅手绘，点出每一处不同",
+            "热身到专家",
+            "5 条生命，约每 30 分钟回复一条",
+            "会员解锁全部图片、无限生命和缩放",
+            "英文与简体中文"
+          ]
+        }
+      },
+      "bundleId": "com.mobilesg.paintedpair",
+      "iosAppStoreId": "6827462966",
+      "appStoreUrl": "https://apps.apple.com/app/id6827462966",
+      "privacyUrl": "/paintedpair/",
+      "iconUrl": "https://mobilesg.org/assets/apps/paintedpair.png",
+      "iconPath": "assets/apps/paintedpair.png",
+      "sortOrder": 130,
+      "enabled": true,
+      "showInMobileApp": true,
+      "featured": false,
+      "shareUrl": "/apps/paintedpair/",
+      "highlights": [
+        "Two painted pictures. Tap each difference",
+        "Groups from Warm-up to Expert",
+        "5 lives. A life returns about every 30 minutes",
+        "Premium unlocks every picture, unlimited lives, and zoom",
+        "English and Simplified Chinese"
       ]
     }
   ]
