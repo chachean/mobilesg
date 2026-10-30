@@ -321,7 +321,7 @@
       "blurb": "Singapore parking & EV chargers on a map — live lots, plug status & prices, mall rates, search, and directions.",
       "category": "Navigation",
       "status": {
-        "ios": "InProcess",
+        "ios": "Published",
         "android": "Published"
       },
       "platforms": [
@@ -811,7 +811,7 @@
       "category": "Games · Puzzle",
       "status": {
         "ios": "InProcess",
-        "android": "InProcess"
+        "android": "Published"
       },
       "platforms": ["ios", "android"],
       "tags": ["Puzzle"],
@@ -831,6 +831,8 @@
         }
       },
       "bundleId": "com.mobilesg.paintedpair",
+      "androidPackage": "com.mobilesg.paintedpair",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.paintedpair",
       "iosAppStoreId": "6827462966",
       "appStoreUrl": "https://apps.apple.com/app/id6827462966",
       "privacyUrl": "/paintedpair/",
