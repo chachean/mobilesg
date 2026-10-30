@@ -60,6 +60,37 @@
       margin-bottom: 1.15rem;
       font-size: .9rem;
     }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.15rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .lang-switch button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button[aria-pressed="true"] {
+      background: rgba(91, 159, 212, 0.22);
+      color: #d7ecff;
+    }
+    .lang-switch button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
     .brand {
       display: flex; align-items: center; gap: .55rem;
       color: inherit; font-weight: 650;
@@ -269,9 +300,10 @@
         <img src="/assets/brand/mobileatsg-logo.png" alt="" width="28" height="28" />
         Mobile@SG
       </a>
-      <a href="/apps/parksg/?lang=zh" id="lang-link"
-         data-en="/apps/parksg/?lang=en"
-         data-zh="/apps/parksg/?lang=zh">中文</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-locale="en" aria-pressed="true">EN</button>
+        <button type="button" data-locale="zh-Hans" aria-pressed="false">中文</button>
+      </div>
     </div>
 
     <div class="banner-wrap"><img class="banner" src="https://mobilesg.org/assets/apps/feature/parksg.png" alt="" width="1024" height="500" /></div>
@@ -379,21 +411,15 @@
         ? (L.downloadOn || "Download on the")
         : (L.getItOn || "Get it on");
     });
-    var link = document.getElementById("lang-link");
-    if (link) {
-      if (loc === "zh-Hans") {
-        link.textContent = "EN";
-        link.href = link.getAttribute("data-en");
-      } else {
-        link.textContent = "中文";
-        link.href = link.getAttribute("data-zh");
-      }
-      link.onclick = function (ev) {
-        ev.preventDefault();
-        applyLocale(loc === "zh-Hans" ? "en" : "zh-Hans");
-      };
-    }
+    document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-locale") === loc ? "true" : "false");
+    });
   }
+  document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyLocale(btn.getAttribute("data-locale"));
+    });
+  });
   applyLocale(locale);
 
   // No auto-redirect — user taps App Store / Google Play.
