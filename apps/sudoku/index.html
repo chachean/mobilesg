@@ -52,14 +52,57 @@
       margin: 0 auto;
       padding: 1.35rem 1.2rem 3rem;
     }
-    .top {
+    .site-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 1rem;
+      padding: 0.5rem 0 1.25rem;
       margin-bottom: 1.15rem;
-      font-size: .9rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .nav {
+      display: flex;
+      gap: 0.5rem 1rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      align-items: center;
+    }
+    .nav a {
+      color: var(--muted);
+      padding: 0.35rem 0.15rem;
+    }
+    .nav a:hover { color: var(--link); }
     .lang-switch {
       display: inline-flex;
       align-items: center;
@@ -91,11 +134,7 @@
       outline: 2px solid var(--accent);
       outline-offset: 1px;
     }
-    .brand {
-      display: flex; align-items: center; gap: .55rem;
-      color: inherit; font-weight: 650;
-    }
-    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+
 
     /* Full graphic, natural 1024×500 aspect — no crop / zoom */
     .banner-wrap {
@@ -295,16 +334,22 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <header class="site-header">
       <a class="brand" href="/">
-        <img src="/assets/brand/mobileatsg-logo.png" alt="" width="28" height="28" />
-        Mobile@SG
+        <img src="/assets/brand/mobileatsg-logo.png" alt="" width="52" height="52" />
+        <span class="brand-text">
+          <strong>Mobile@SG</strong>
+          <span id="el-brand-tagline">iOS &amp; Android apps</span>
+        </span>
       </a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-locale="en" aria-pressed="true">EN</button>
-        <button type="button" data-locale="zh-Hans" aria-pressed="false">中文</button>
-      </div>
-    </div>
+      <nav class="nav" aria-label="Site">
+        <a id="el-nav-apps" href="/">All apps</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-locale="en" aria-pressed="true">EN</button>
+          <button type="button" data-locale="zh-Hans" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </header>
 
     <div class="banner-wrap"><img class="banner" src="https://mobilesg.org/assets/apps/feature/sudoku.png" alt="" width="1024" height="500" /></div>
 
@@ -338,7 +383,7 @@
 
     <footer class="note">App Store &amp; Google Play are trademarks of their respective owners.</footer>
   </div>
-  <script type="application/json" id="app-data">{"id": "sudoku", "en": {"name": "Sudoku Mix", "blurb": "Colorful Sudoku with numbers, ABC, symbols & Mix modes. 4×4 → 9×9 → 16×16, daily challenge, hints & stats.", "category": "Games · Puzzle", "tagline": "Colorful Sudoku with numbers, ABC, symbols & Mix modes. 4×4 → 9×9 → 16×16, daily challenge, hints & stats.", "highlights": ["Numbers, ABC, Symbols & Mix modes", "4×4, 9×9, 16×16 with unlock progression", "Daily challenge and optional leaderboard", "Smart hints, notes, undo, and resume", "English & Simplified Chinese", "Free with ads"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "support": "Support", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "数独混合", "blurb": "多彩数独：数字、ABC、符号与混合模式。4×4 → 9×9 → 16×16，每日挑战、提示与成就统计。", "category": "游戏 · 益智", "tagline": "多彩数独：数字、ABC、符号与混合模式。4×4 → 9×9 → 16×16，每日挑战、提示与成就统计。", "highlights": ["数字、ABC、符号与混合模式", "4×4、9×9、16×16，逐步解锁", "每日挑战与可选排行榜", "智能提示、笔记、撤销与续玩", "英文与简体中文", "免费（含广告）"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "support": "支持", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": "https://apps.apple.com/sg/app/id6795599852", "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.sudoku", "privacyUrl": "https://mobilesg.org/sudoku/", "shareUrl": "https://mobilesg.org/apps/sudoku/", "iosStatus": "InProcess", "androidStatus": "Published"}</script>
+  <script type="application/json" id="app-data">{"id": "sudoku", "en": {"name": "Sudoku Mix", "blurb": "Colorful Sudoku with numbers, ABC, symbols & Mix modes. 4×4 → 9×9 → 16×16, daily challenge, hints & stats.", "category": "Games · Puzzle", "tagline": "Colorful Sudoku with numbers, ABC, symbols & Mix modes. 4×4 → 9×9 → 16×16, daily challenge, hints & stats.", "highlights": ["Numbers, ABC, Symbols & Mix modes", "4×4, 9×9, 16×16 with unlock progression", "Daily challenge and optional leaderboard", "Smart hints, notes, undo, and resume", "English & Simplified Chinese", "Free with ads"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "数独混合", "blurb": "多彩数独：数字、ABC、符号与混合模式。4×4 → 9×9 → 16×16，每日挑战、提示与成就统计。", "category": "游戏 · 益智", "tagline": "多彩数独：数字、ABC、符号与混合模式。4×4 → 9×9 → 16×16，每日挑战、提示与成就统计。", "highlights": ["数字、ABC、符号与混合模式", "4×4、9×9、16×16，逐步解锁", "每日挑战与可选排行榜", "智能提示、笔记、撤销与续玩", "英文与简体中文", "免费（含广告）"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": "https://apps.apple.com/sg/app/id6795599852", "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.sudoku", "privacyUrl": "https://mobilesg.org/sudoku/", "shareUrl": "https://mobilesg.org/apps/sudoku/", "iosStatus": "InProcess", "androidStatus": "Published"}</script>
   <script>
 (function () {
   var data = JSON.parse(document.getElementById("app-data").textContent);
@@ -389,6 +434,13 @@
       all.textContent = L.allApps || "All apps";
       all.href = "/?lang=" + (loc === "zh-Hans" ? "zh" : "en");
     }
+    var navApps = document.getElementById("el-nav-apps");
+    if (navApps) {
+      navApps.textContent = L.allApps || "All apps";
+      navApps.href = "/?lang=" + (loc === "zh-Hans" ? "zh" : "en");
+    }
+    var tag = document.getElementById("el-brand-tagline");
+    if (tag) tag.textContent = L.brandTagline || "iOS & Android apps";
     var sup = document.getElementById("el-support");
     if (sup) sup.textContent = L.support || "Support";
     document.title = L.name + " — Mobile@SG";

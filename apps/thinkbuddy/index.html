@@ -52,14 +52,57 @@
       margin: 0 auto;
       padding: 1.35rem 1.2rem 3rem;
     }
-    .top {
+    .site-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 1rem;
+      padding: 0.5rem 0 1.25rem;
       margin-bottom: 1.15rem;
-      font-size: .9rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .nav {
+      display: flex;
+      gap: 0.5rem 1rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      align-items: center;
+    }
+    .nav a {
+      color: var(--muted);
+      padding: 0.35rem 0.15rem;
+    }
+    .nav a:hover { color: var(--link); }
     .lang-switch {
       display: inline-flex;
       align-items: center;
@@ -91,11 +134,7 @@
       outline: 2px solid var(--accent);
       outline-offset: 1px;
     }
-    .brand {
-      display: flex; align-items: center; gap: .55rem;
-      color: inherit; font-weight: 650;
-    }
-    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+
 
     /* Full graphic, natural 1024×500 aspect — no crop / zoom */
     .banner-wrap {
@@ -295,16 +334,22 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <header class="site-header">
       <a class="brand" href="/">
-        <img src="/assets/brand/mobileatsg-logo.png" alt="" width="28" height="28" />
-        Mobile@SG
+        <img src="/assets/brand/mobileatsg-logo.png" alt="" width="52" height="52" />
+        <span class="brand-text">
+          <strong>Mobile@SG</strong>
+          <span id="el-brand-tagline">iOS &amp; Android apps</span>
+        </span>
       </a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-locale="en" aria-pressed="true">EN</button>
-        <button type="button" data-locale="zh-Hans" aria-pressed="false">中文</button>
-      </div>
-    </div>
+      <nav class="nav" aria-label="Site">
+        <a id="el-nav-apps" href="/">All apps</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-locale="en" aria-pressed="true">EN</button>
+          <button type="button" data-locale="zh-Hans" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </header>
 
     
 
@@ -338,7 +383,7 @@
 
     <footer class="note">App Store &amp; Google Play are trademarks of their respective owners.</footer>
   </div>
-  <script type="application/json" id="app-data">{"id": "thinkbuddy", "en": {"name": "Think Buddy", "blurb": "Short thinking nests and a math picnic for kids.", "category": "Games · Puzzle", "tagline": "Short thinking nests and a math picnic for kids.", "highlights": ["Think nests: walk home, find the odd one, follow a pattern, balance a seesaw, and more", "Each world teaches one idea, with no timer", "Math nests: share cookies, make ten, double, and split — no lives", "Think nests start with five lives; a life returns about every 30 minutes", "Watch an optional ad for two lives", "English and Simplified Chinese", "Free with ads — no account and no in-app purchase"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "support": "Support", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "Think Buddy", "blurb": "给孩子的短思考巢和数学野餐。", "category": "游戏 · 益智", "tagline": "给孩子的短思考巢和数学野餐。", "highlights": ["思考巢：走回家、找不同、看规律、平衡跷跷板等", "每个世界只教一个想法，没有计时", "数学巢：分饼干、凑十、加倍、拆分 — 不扣生命", "思考巢从五条生命开始，大约每 30 分钟恢复一条", "可看一条广告恢复两条生命", "英文与简体中文", "免费含广告 — 无需账号，无内购"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "support": "支持", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": null, "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.thinkbuddy", "privacyUrl": "https://mobilesg.org/thinkbuddy/", "shareUrl": "https://mobilesg.org/apps/thinkbuddy/", "iosStatus": "InProcess", "androidStatus": "InProcess"}</script>
+  <script type="application/json" id="app-data">{"id": "thinkbuddy", "en": {"name": "Think Buddy", "blurb": "Short thinking nests and a math picnic for kids.", "category": "Games · Puzzle", "tagline": "Short thinking nests and a math picnic for kids.", "highlights": ["Think nests: walk home, find the odd one, follow a pattern, balance a seesaw, and more", "Each world teaches one idea, with no timer", "Math nests: share cookies, make ten, double, and split — no lives", "Think nests start with five lives; a life returns about every 30 minutes", "Watch an optional ad for two lives", "English and Simplified Chinese", "Free with ads — no account and no in-app purchase"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "Think Buddy", "blurb": "给孩子的短思考巢和数学野餐。", "category": "游戏 · 益智", "tagline": "给孩子的短思考巢和数学野餐。", "highlights": ["思考巢：走回家、找不同、看规律、平衡跷跷板等", "每个世界只教一个想法，没有计时", "数学巢：分饼干、凑十、加倍、拆分 — 不扣生命", "思考巢从五条生命开始，大约每 30 分钟恢复一条", "可看一条广告恢复两条生命", "英文与简体中文", "免费含广告 — 无需账号，无内购"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": null, "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.thinkbuddy", "privacyUrl": "https://mobilesg.org/thinkbuddy/", "shareUrl": "https://mobilesg.org/apps/thinkbuddy/", "iosStatus": "InProcess", "androidStatus": "InProcess"}</script>
   <script>
 (function () {
   var data = JSON.parse(document.getElementById("app-data").textContent);
@@ -389,6 +434,13 @@
       all.textContent = L.allApps || "All apps";
       all.href = "/?lang=" + (loc === "zh-Hans" ? "zh" : "en");
     }
+    var navApps = document.getElementById("el-nav-apps");
+    if (navApps) {
+      navApps.textContent = L.allApps || "All apps";
+      navApps.href = "/?lang=" + (loc === "zh-Hans" ? "zh" : "en");
+    }
+    var tag = document.getElementById("el-brand-tagline");
+    if (tag) tag.textContent = L.brandTagline || "iOS & Android apps";
     var sup = document.getElementById("el-support");
     if (sup) sup.textContent = L.support || "Support";
     document.title = L.name + " — Mobile@SG";

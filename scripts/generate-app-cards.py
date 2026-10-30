@@ -92,6 +92,7 @@ def render_card(app: dict, publisher: dict) -> str:
             "publishedBy": "Published by",
             "privacy": "Privacy policy",
             "allApps": "All apps",
+            "brandTagline": "iOS & Android apps",
             "support": "Support",
             "comingSoon": "Coming soon",
             "downloadOn": "Download on the",
@@ -109,6 +110,7 @@ def render_card(app: dict, publisher: dict) -> str:
             "publishedBy": "出品方",
             "privacy": "隐私政策",
             "allApps": "全部应用",
+            "brandTagline": "iOS 与 Android 应用",
             "support": "支持",
             "comingSoon": "即将推出",
             "downloadOn": "下载自",
@@ -225,14 +227,57 @@ def render_card(app: dict, publisher: dict) -> str:
       margin: 0 auto;
       padding: 1.35rem 1.2rem 3rem;
     }}
-    .top {{
+    .site-header {{
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 1rem;
+      padding: 0.5rem 0 1.25rem;
       margin-bottom: 1.15rem;
-      font-size: .9rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }}
+    .brand {{
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 650;
+    }}
+    .brand:hover {{ text-decoration: none; }}
+    .brand img {{
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }}
+    .brand-text strong {{
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }}
+    .brand-text span {{
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 400;
+    }}
+    .nav {{
+      display: flex;
+      gap: 0.5rem 1rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      align-items: center;
+    }}
+    .nav a {{
+      color: var(--muted);
+      padding: 0.35rem 0.15rem;
+    }}
+    .nav a:hover {{ color: var(--link); }}
     .lang-switch {{
       display: inline-flex;
       align-items: center;
@@ -264,11 +309,7 @@ def render_card(app: dict, publisher: dict) -> str:
       outline: 2px solid var(--accent);
       outline-offset: 1px;
     }}
-    .brand {{
-      display: flex; align-items: center; gap: .55rem;
-      color: inherit; font-weight: 650;
-    }}
-    .brand img {{ width: 28px; height: 28px; border-radius: 8px; }}
+
 
     /* Full graphic, natural 1024×500 aspect — no crop / zoom */
     .banner-wrap {{
@@ -468,16 +509,22 @@ def render_card(app: dict, publisher: dict) -> str:
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <header class="site-header">
       <a class="brand" href="/">
-        <img src="/assets/brand/mobileatsg-logo.png" alt="" width="28" height="28" />
-        {esc(pub_name)}
+        <img src="/assets/brand/mobileatsg-logo.png" alt="" width="52" height="52" />
+        <span class="brand-text">
+          <strong>{esc(pub_name)}</strong>
+          <span id="el-brand-tagline">iOS &amp; Android apps</span>
+        </span>
       </a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-locale="en" aria-pressed="true">EN</button>
-        <button type="button" data-locale="zh-Hans" aria-pressed="false">中文</button>
-      </div>
-    </div>
+      <nav class="nav" aria-label="Site">
+        <a id="el-nav-apps" href="/">All apps</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-locale="en" aria-pressed="true">EN</button>
+          <button type="button" data-locale="zh-Hans" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </header>
 
     {banner}
 
@@ -562,6 +609,13 @@ def render_card(app: dict, publisher: dict) -> str:
       all.textContent = L.allApps || "All apps";
       all.href = "/?lang=" + (loc === "zh-Hans" ? "zh" : "en");
     }}
+    var navApps = document.getElementById("el-nav-apps");
+    if (navApps) {{
+      navApps.textContent = L.allApps || "All apps";
+      navApps.href = "/?lang=" + (loc === "zh-Hans" ? "zh" : "en");
+    }}
+    var tag = document.getElementById("el-brand-tagline");
+    if (tag) tag.textContent = L.brandTagline || "iOS & Android apps";
     var sup = document.getElementById("el-support");
     if (sup) sup.textContent = L.support || "Support";
     document.title = L.name + " — Mobile@SG";
