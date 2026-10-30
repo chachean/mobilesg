@@ -145,11 +145,9 @@
       <li><strong>Account required:</strong> No</li>
       <li><strong>Sells personal data:</strong> No</li>
     </ul>
-    <!-- AGENT: Keep the summary consistent with sections 3–6 and store Data Safety / App Privacy answers. -->
-
     <h2>3. Information we collect</h2>
     <!-- AGENT: If the app collects no data, keep the "no collection" paragraph and remove or empty the table. -->
-    <p>The App does not ask you to create an account. Progress and lives stay on your device. Downloading a picture sends your device’s IP address to our server so the picture can be delivered. Advertising uses the advertising identifier only if you allow tracking.</p>
+    <p>The App does not ask you to create an account. Progress and lives stay on your device. Data we process is not linked to your identity. Downloading a picture sends your device’s IP address to paintedpair-api.mobilesg.org so the picture can be delivered. Advertising uses the advertising identifier only if you allow tracking.</p>
 
     <table>
       <thead>
@@ -161,44 +159,43 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td>Advertising identifier</td><td>Google AdMob, if you allow tracking</td><td>To show and measure ads</td></tr>
-          <tr><td>Ad interactions</td><td>Google AdMob</td><td>To measure whether an ad was shown</td></tr>
-          <tr><td>IP address</td><td>When the App downloads a picture</td><td>To deliver the picture from our server</td></tr>
-          <tr><td>Purchase status</td><td>Apple or Google, for a subscription</td><td>To unlock Premium. We do not receive your card number</td></tr>
-        <!--
-          Example row:
-          <tr>
-            <td>Diagnostics</td>
-            <td>Crash logs, device model, OS version</td>
-            <td>App stability and bug fixes</td>
-            <td>No</td>
-          </tr>
-          If no data is collected, replace tbody with a single row:
-          <tr><td colspan="4">We do not collect personal data through the App.</td></tr>
-        -->
+        <tr>
+          <td>Advertising identifier</td>
+          <td>Google AdMob, only if you allow tracking</td>
+          <td>Third-party advertising</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Ad interaction</td>
+          <td>Whether an ad was shown</td>
+          <td>Advertising measurement by AdMob</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>IP address</td>
+          <td>Sent when a picture is downloaded</td>
+          <td>Deliver the picture</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Purchase status</td>
+          <td>Whether Premium is active, reported by Apple or Google</td>
+          <td>Unlock pictures, lives, and zoom</td>
+          <td>No. We do not receive your card number</td>
+        </tr>
       </tbody>
     </table>
 
     <h2>4. Information we do not collect</h2>
-    <p>We do not collect your name, email address, contacts, photos, precise location, or a user account. If you email mobileatsg@gmail.com, we receive whatever you choose to send.</p>
-    <!-- Default suggestion when true:
-    We do not require you to create an account, and we do not intentionally collect
-    your name, email address, precise location, contacts, photos, or payment card details
-    through the App, except as stated above.
-    -->
+    <p>We do not collect your name, email address, contacts, photos, or precise location. There is no analytics SDK and no crash SDK. If you email mobileatsg@gmail.com, we receive only what you choose to send.</p>
 
     <h2>5. How we use information</h2>
     <p>We use information only for the purposes described in this policy, which may include:</p>
     <ul>
-      <li>Show advertisements and, if you allow it, measure them.</li>
-        <li>Download the picture pairs you play.</li>
-        <li>Unlock a Premium subscription you buy from Apple or Google.</li>
-        <li>Reply if you contact support.</li>
-      <!-- Examples:
-      <li>Providing and maintaining App functionality</li>
-      <li>Diagnosing crashes and improving performance</li>
-      <li>Responding to support requests you send us by email</li>
-      -->
+      <li>Show advertisements and, if you allow tracking, measure them.</li>
+      <li>Download the picture pairs you play.</li>
+      <li>Unlock a Premium subscription you buy from Apple or Google.</li>
+      <li>Reply if you contact support.</li>
     </ul>
 
     <h2>6. Third-party services</h2>
@@ -212,19 +209,21 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td>Google AdMob</td><td>Advertising identifier and ad interactions, if tracking is allowed</td><td>Advertising</td></tr>
-          <tr><td>Apple or Google</td><td>Subscription purchase</td><td>Payment and restore</td></tr>
-          <tr><td>Mobile@SG picture server</td><td>IP address when a picture is downloaded</td><td>Deliver the picture</td></tr>
-        <!--
-          Example:
-          <tr>
-            <td>Google Play services / AdMob</td>
-            <td>Advertising</td>
-            <td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td>
-          </tr>
-          If none:
-          <tr><td colspan="3">The App does not integrate third-party analytics or advertising SDKs.</td></tr>
-        -->
+        <tr>
+          <td>Google AdMob</td>
+          <td>Advertising</td>
+          <td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td>
+        </tr>
+        <tr>
+          <td>Apple App Store or Google Play</td>
+          <td>Subscription purchase and restore</td>
+          <td><a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a></td>
+        </tr>
+        <tr>
+          <td>paintedpair-api.mobilesg.org</td>
+          <td>Deliver picture files</td>
+          <td>Mobile@SG. The request is not stored as an account.</td>
+        </tr>
       </tbody>
     </table>
     <p class="muted">
@@ -238,36 +237,18 @@
     </p>
     <ul>
       <li>App Tracking Transparency on iOS, so you can allow or refuse tracking before ads start. Ads can still appear if you refuse.</li>
-        <li>Advertising ID on Android, which you can reset or delete in system settings.</li>
-        <li>Network access, to download pictures and load ads.</li>
-      <!-- Examples:
-      <li><strong>Camera</strong> — to capture photos for …</li>
-      <li><strong>Notifications</strong> — to send optional reminders</li>
-      If none: <li>The App does not request sensitive device permissions beyond standard network access.</li>
-      -->
+      <li>Advertising ID on Android, which you can reset or delete in system settings.</li>
+      <li>Network access, to download pictures and load ads.</li>
     </ul>
 
     <h2>8. Advertising</h2>
-    <p>The App displays ads from Google AdMob. On iOS, the tracking prompt appears on the first screen before ads start. If you decline, ads can still show without the advertising identifier. On Android, ad requests can use the advertising ID unless you turn it off in system settings.</p>
-    <!--
-      If ads: Yes — disclose ad networks, tracking, and that personalized ads may use advertising IDs where allowed.
-      If no ads: The App does not display third-party advertisements.
-    -->
+    <p>The App displays ads from Google AdMob. On iOS, the tracking prompt appears on the first screen before ads start. If you decline, ads can still show without the advertising identifier. On Android, ad requests can use the advertising ID unless you turn it off in system settings. The App does not include a separate analytics or crash SDK.</p>
 
     <h2>9. Purchases and payments</h2>
     <p>Premium is an optional subscription sold by Apple or Google. Payment is processed by the store. We do not receive your full payment card number. The store tells the App whether Premium is active so it can unlock pictures, lives, and zoom.</p>
-    <!--
-      If IAP: Payments are processed by Apple App Store and/or Google Play. We do not receive your full payment card number.
-      If none: The App does not offer in-app purchases.
-    -->
 
     <h2>10. Data retention</h2>
-    <p>Progress and lives stay on your device until you uninstall the App. Ad and purchase records are kept by Google and by Apple or Google under their policies. Picture requests are not stored as an account.</p>
-    <!--
-      Default: We retain information only as long as needed for the purposes described above,
-      including legitimate business or legal requirements. Crash and diagnostic data retained by
-      third-party providers is subject to their retention periods.
-    -->
+    <p>Progress and lives stay on your device until you uninstall the App. Ad and purchase records are kept by Google, Apple, or Google Play under their policies. Picture requests are not stored as an account.</p>
 
     <h2>11. Data sharing and sale</h2>
     <p>
@@ -275,7 +256,7 @@
       We do not share personal information with third parties for their own independent marketing,
       except as disclosed in this policy (for example, when you interact with an advertising SDK, if any).
     </p>
-    <p>We do not sell personal information.</p>
+
 
     <h2>12. Security</h2>
     <p>
@@ -289,12 +270,6 @@
 
     <h2>13. Children’s privacy</h2>
     <p>The App is not directed to children under 13 (or the equivalent minimum age in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided us personal information, contact mobileatsg@gmail.com and we will take appropriate steps.</p>
-    <!--
-      Default (not directed at children):
-      The App is not directed to children under 13 (or the equivalent minimum age in your jurisdiction),
-      and we do not knowingly collect personal information from children. If you believe a child has
-      provided us personal information, contact mobileatsg@gmail.com and we will take appropriate steps.
-    -->
 
     <h2>14. International users</h2>
     <p>
@@ -311,7 +286,6 @@
       <li>Device permissions: manage in iOS/Android Settings</li>
       <li>Advertising ID / personalized ads: manage in device privacy settings (where applicable)</li>
       <li>Support and privacy requests: email <a href="mailto:mobileatsg@gmail.com">mobileatsg@gmail.com</a></li>
-      
     </ul>
     <p>
       We will respond to verifiable requests within a reasonable period, subject to applicable law.
@@ -319,13 +293,6 @@
 
     <h2>16. Data deletion requests</h2>
     <p>Most App data is stored on your device. Uninstalling the App removes local progress and lives. To request deletion of any personal data we may hold (for example, information you emailed to support), contact mobileatsg@gmail.com with the subject “Data deletion request — Painted Pair”.</p>
-    <!--
-      Default:
-      To request deletion of personal data we hold about you in connection with the App,
-      email mobileatsg@gmail.com with the subject “Data deletion request — Painted Pair”
-      and include enough information for us to identify the relevant data (for example, account email if any).
-      If the App stores data only on your device, uninstalling the App removes that local data.
-    -->
 
     <h2>17. Third-party links</h2>
     <p>
