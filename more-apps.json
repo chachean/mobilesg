@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-28",
+  "updatedAt": "2026-10-30",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -810,7 +810,7 @@
       "blurb": "Two paintings. Find every difference.",
       "category": "Games · Puzzle",
       "status": {
-        "ios": "Published",
+        "ios": "InProcess",
         "android": "InProcess"
       },
       "platforms": ["ios", "android"],
@@ -836,6 +836,9 @@
       "privacyUrl": "/paintedpair/",
       "iconUrl": "https://mobilesg.org/assets/apps/paintedpair.png",
       "iconPath": "assets/apps/paintedpair.png",
+      "featureGraphicPath": "assets/apps/feature/paintedpair.png",
+      "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/paintedpair.png",
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/paintedpair.png",
       "sortOrder": 130,
       "enabled": true,
       "showInMobileApp": true,
