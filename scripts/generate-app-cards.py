@@ -221,7 +221,7 @@ def render_card(app: dict, publisher: dict) -> str:
     a {{ color: var(--link); text-decoration: none; }}
     a:hover {{ text-decoration: underline; }}
     .wrap {{
-      width: min(880px, 100%);
+      width: min(1120px, 100%);
       margin: 0 auto;
       padding: 1.35rem 1.2rem 3rem;
     }}
