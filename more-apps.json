@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-30",
+  "updatedAt": "2026-11-02",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -724,8 +724,8 @@
       "androidPackage": "com.mobilesg.thinkbuddy",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.thinkbuddy",
       "bundleId": "com.mobilesg.thinkbuddy",
-      "iosAppStoreId": null,
-      "appStoreUrl": null,
+      "iosAppStoreId": "6830512263",
+      "appStoreUrl": "https://apps.apple.com/app/id6830512263",
       "privacyUrl": "/thinkbuddy/",
       "iconUrl": "https://mobilesg.org/assets/apps/thinkbuddy.png",
       "iconPath": "assets/apps/thinkbuddy.png",
