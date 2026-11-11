@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-02",
+  "updatedAt": "2026-11-11",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -378,7 +378,7 @@
       "blurb": "Scan Singapore Pools TOTO tickets from photos (up to 4 per shot), match official draws & prize groups, track My matches.",
       "category": "Utilities",
       "status": {
-        "ios": "InProcess",
+        "ios": "Published",
         "android": "Published"
       },
       "platforms": [
