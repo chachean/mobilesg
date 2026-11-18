@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-11-18",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -33,7 +33,7 @@
       "blurb": "Lightweight SGX companion — watchlist, market movers, announcements, dividends, charts, and price alerts.",
       "category": "Finance",
       "status": {
-        "ios": "InProcess",
+        "ios": "Published",
         "android": "Published"
       },
       "platforms": [
