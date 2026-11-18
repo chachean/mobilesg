@@ -492,7 +492,7 @@
       "blurb": "Singapore bus board — favourite service + stop, live arrivals, route incidents, and lock-screen Live board.",
       "category": "Navigation",
       "status": {
-        "ios": "InProcess",
+        "ios": "Published",
         "android": "Published"
       },
       "platforms": [
