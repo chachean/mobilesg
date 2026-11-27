@@ -808,7 +808,10 @@
         "Stroke guide",
         "English and Simplified Chinese",
         "Writing stays on the device — no account"
-      ]
+      ],
+      "featureGraphicPath": "assets/apps/feature/writingbuddy.png",
+      "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/writingbuddy.png",
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/writingbuddy.png"
     },
     {
       "id": "paintedpair",
