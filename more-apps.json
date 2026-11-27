@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-11-27",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -714,7 +714,7 @@
       "category": "Games · Puzzle",
       "status": {
         "android": "InProcess",
-        "ios": "InProcess"
+        "ios": "Published"
       },
       "platforms": ["android", "ios"],
       "enabled": true,
@@ -725,7 +725,7 @@
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.thinkbuddy",
       "bundleId": "com.mobilesg.thinkbuddy",
       "iosAppStoreId": "6830512263",
-      "appStoreUrl": "https://apps.apple.com/app/id6830512263",
+      "appStoreUrl": "https://apps.apple.com/sg/app/id6830512263",
       "privacyUrl": "/thinkbuddy/",
       "iconUrl": "https://mobilesg.org/assets/apps/thinkbuddy.png",
       "iconPath": "assets/apps/thinkbuddy.png",
