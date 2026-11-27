@@ -251,7 +251,10 @@
         "Pause dates — don’t ring between two dates (travel, sick days, holidays)",
         "Snooze — on by default (10 minutes; adjustable 1–15 per alarm)",
         "Sounds — museum clocks, classic tones, and import your own audio"
-      ]
+      ],
+      "featureGraphicPath": "assets/apps/feature/smartalarm.png",
+      "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/smartalarm.png",
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/smartalarm.png"
     },
     {
       "id": "mathbuddy",
