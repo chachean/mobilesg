@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import struct
 from datetime import date
 from pathlib import Path
 
@@ -26,6 +27,19 @@ GOOGLE_SVG = """<svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><p
 
 def esc(s: str | None) -> str:
     return html.escape(s or "", quote=True)
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    """Width and height from a PNG header. The site serves the file as-is."""
+    if not path.is_file():
+        return None
+    head = path.read_bytes()[:24]
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    width, height = struct.unpack(">II", head[16:24])
+    if width <= 0 or height <= 0:
+        return None
+    return width, height
 
 
 def abs_url(path_or_url: str | None) -> str:
@@ -60,6 +74,7 @@ def render_card(app: dict, publisher: dict) -> str:
     tagline = app.get("tagline") or blurb
     icon = abs_url(app.get("iconUrl") or "")
     feature_path = ROOT / "assets" / "apps" / "feature" / f"{app_id}.png"
+    banner_w, banner_h = png_size(feature_path) or (1024, 500)
     feature = abs_url(
         app.get("featureGraphicUrl")
         or (f"/assets/apps/feature/{app_id}.png" if feature_path.exists() else None)
@@ -167,7 +182,7 @@ def render_card(app: dict, publisher: dict) -> str:
 
     banner = (
         f'<div class="banner-wrap">'
-        f'<img class="banner" src="{esc(feature)}" alt="" width="1024" height="500" />'
+        f'<img class="banner" src="{esc(feature)}" alt="" width="{banner_w}" height="{banner_h}" />'
         f"</div>"
         if feature != SITE + "/"
         else ""
@@ -188,8 +203,8 @@ def render_card(app: dict, publisher: dict) -> str:
   <meta property="og:description" content="{esc(blurb)}" />
   <meta property="og:url" content="{esc(share)}" />
   <meta property="og:image" content="{esc(og_image)}" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="500" />
+  <meta property="og:image:width" content="{banner_w}" />
+  <meta property="og:image:height" content="{banner_h}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{esc(name)}" />
   <meta name="twitter:description" content="{esc(blurb)}" />
@@ -311,7 +326,7 @@ def render_card(app: dict, publisher: dict) -> str:
     }}
 
 
-    /* Full graphic, natural 1024×500 aspect — no crop / zoom */
+    /* Full graphic, no crop. 2048×1000 is the same shape as 1024×500. */
     .banner-wrap {{
       margin-bottom: 1.1rem;
       border-radius: 14px;
@@ -325,7 +340,7 @@ def render_card(app: dict, publisher: dict) -> str:
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 1024 / 500;
+      aspect-ratio: {banner_w} / {banner_h};
       object-fit: contain;
       object-position: center;
     }}
