@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-03",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -819,7 +819,7 @@
       "blurb": "Two paintings. Find every difference.",
       "category": "Games · Puzzle",
       "status": {
-        "ios": "InProcess",
+        "ios": "Published",
         "android": "Published"
       },
       "platforms": ["ios", "android"],
