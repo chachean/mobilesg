@@ -30,7 +30,7 @@
     {
       "id": "stocksg",
       "name": "Stock@SG",
-      "blurb": "Lightweight SGX companion — watchlist, market movers, announcements, dividends, charts, and price alerts.",
+      "blurb": "SGX watchlist, world indices, commodities, news, and price alerts.",
       "category": "Finance",
       "status": {
         "ios": "Published",
@@ -44,17 +44,17 @@
       "locales": {
         "zh-Hans": {
           "name": "Stock@SG",
-          "blurb": "轻量级新交所（SGX）股票助手 — 自选股、市场动向、公告、股息、图表与价格提醒。",
+          "blurb": "新交所自选股、世界指数、商品、新闻与价格提醒。",
           "category": "金融",
           "tags": [],
           "highlights": [
-            "自选股 — 关注 SGX 股票，报价与下拉刷新",
-            "市场动向 — 成交量、涨幅、跌幅等排行",
-            "新闻 — 当日与财务公告，可打开文件链接",
-            "股息 — 查看个股股息信息",
-            "图表 — 多周期 K 线",
-            "价格提醒 — 条件触发时推送通知",
-            "分享 — 分享报价卡或公告 / 股息链接"
+            "自选股 — 关注 SGX 股票，海峡时报指数在最上方，最多置顶 5 个",
+            "世界指数 — 按涨跌幅排序，最多置顶 5 个",
+            "商品 — 价格、涨跌、成交量与未平仓量；摘要、新闻与历史",
+            "市场动向 — 成交量、涨幅与跌幅",
+            "新闻、股息与多周期 K 线",
+            "价格提醒 — 到达设定价格时推送",
+            "个股或公告的简短摘要。不是投资建议"
           ]
         }
       },
@@ -75,13 +75,13 @@
       ],
       "shareUrl": "/apps/stocksg/",
       "highlights": [
-        "Watchlist — favourite SGX stocks with quotes and pull-to-refresh",
-        "Market movers — top volume, gainers, % gainers, losers, % losers",
-        "News — today’s and financial announcements with document links",
-        "Dividends — dividend information for stocks you open",
-        "Charts — candlestick charts with multi-period views",
-        "Price alerts — create alerts and receive push when conditions hit",
-        "Share — share a stock quote card or an announcement/dividend link"
+        "Watchlist — favourite SGX stocks, with the Straits Times Index at the top. Pin up to 5",
+        "World indices — sort by biggest gainers or losers. Pin up to 5",
+        "Commodities — price, change, volume, and open interest. Summary, News, and Historical",
+        "Market movers — volume, gainers, and losers",
+        "News, dividends, and candlestick charts",
+        "Price alerts when a price hits your level",
+        "Short summary on a stock or an announcement. Not investment advice"
       ],
       "featureGraphicPath": "assets/apps/feature/stocksg.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/stocksg.png",
@@ -398,7 +398,7 @@
           "highlights": [
             "上传或扫描彩票照片（每张最多 4 张票）",
             "云端 AI 识别注单与印出的期号",
-            "新加坡：对奖组别 1–7",
+            "新加坡：普通与 System 7–12 对奖组别 1–7；TOTO MATCH 对 MATCH AN、MATCH 2、MATCH 3、MATCH 4",
             "马来西亚：按票面期号对 Star、Power、Supreme",
             "免费起步 AI 对奖；可选激励广告再赚次数",
             "有票照片计 1 次；每 3 张无票照片也计 1 次",
@@ -422,7 +422,7 @@
       "highlights": [
         "Upload or scan ticket photos (up to 4 tickets per photo)",
         "Cloud AI extracts boards and the printed draw",
-        "Singapore: match prize Groups 1–7",
+        "Singapore: Ordinary and System 7–12 use Groups 1–7; TOTO MATCH pays MATCH AN, MATCH 2, MATCH 3, and MATCH 4",
         "Malaysia: match Star, Power, and Supreme for the ticket’s draw number",
         "Free starter AI matches; earn more with optional rewarded ads",
         "Photos with tickets use 1 match; every 3 no-ticket photos also use 1 match",
@@ -516,7 +516,8 @@
             "余程仅显示严重拥堵与事故 — 不含施工",
             "有官方线路几何时，从本站到终点的路线图",
             "巴士页：搜索线路、营运时间与最近使用",
-            "地图：附近车站与地点导航（Google / Apple 地图，公交）"
+            "地图：附近车站与地点导航（Google / Apple 地图，公交）",
+            "Live 看板：出发前 15 分钟到出发后 10 分钟的持续通知"
           ]
         }
       },
@@ -540,7 +541,8 @@
         "Remaining-ride Heavy Traffic and Accident only — not roadworks",
         "Route map from your stop through the terminus when official geometry is stored",
         "Buses tab: search services, hours, and recents",
-        "Map: nearby stops and place Directions (Google Maps or Apple Maps, transit)"
+        "Map: nearby stops and place Directions (Google Maps or Apple Maps, transit)",
+        "Live board: optional notification from 15 minutes before you leave until 10 minutes after"
       ],
       "featureGraphicPath": "assets/apps/feature/commutesg.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/commutesg.png",
