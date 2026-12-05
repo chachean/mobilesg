@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-05",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -145,7 +145,7 @@
     {
       "id": "pixelcolor",
       "name": "Pixel Color",
-      "blurb": "Relaxing color-by-number painting for kids and families — fill numbered pixels, unlock art, and create colorful scenes.",
+      "blurb": "Cute color-by-number. Free fruits; unlock eggs and vehicles monthly or yearly.",
       "category": "Entertainment",
       "status": {
         "ios": "Published",
@@ -159,15 +159,15 @@
       "locales": {
         "zh-Hans": {
           "name": "像素填色",
-          "blurb": "轻松数字填色，适合儿童与家庭 — 按编号填色、解锁画作，创作缤纷场景。",
+          "blurb": "可爱数字填色。水果免费；蛋和车辆可按月或按年解锁。",
           "category": "娱乐",
           "tags": [],
           "highlights": [
-            "适合亲子的轻松数字填色",
-            "按编号填色，拼出彩色画作",
-            "边画边解锁新场景",
-            "操作简单 — 点选编号，填对应像素",
-            "儿童友好的图画库",
+            "适合亲子的可爱数字填色",
+            "水果一直免费，含普通与可爱形态",
+            "蛋和车辆 — 各可免费试第一张",
+            "可选月费或年费，解锁全部蛋和车辆",
+            "缩放、提示与一键填充",
             "英文与简体中文"
           ]
         }
@@ -186,11 +186,11 @@
       "featured": false,
       "shareUrl": "/apps/pixelcolor/",
       "highlights": [
-        "Relaxing color-by-number painting for kids and families",
-        "Fill numbered pixels to reveal colorful artwork",
-        "Unlock new scenes as you paint",
-        "Simple controls — tap a number, fill matching pixels",
-        "Kid-friendly gallery of pictures to complete",
+        "Cute color-by-number for kids and families",
+        "Fruits stay free, including plain and cute forms",
+        "Eggs and vehicles — try the first of each free",
+        "Optional monthly or yearly unlock for every egg and vehicle",
+        "Zoom, hints, and Fill #",
         "English & Simplified Chinese"
       ],
       "featureGraphicPath": "assets/apps/feature/pixelcolor.png",
@@ -734,13 +734,13 @@
       "iconPath": "assets/apps/thinkbuddy.png",
       "shareUrl": "/apps/thinkbuddy/",
       "highlights": [
-        "Think nests: walk home, find the odd one, follow a pattern, balance a seesaw, and more",
+        "Think worlds: walk home, find the odd one, follow a pattern, balance a seesaw, and more",
         "Each world teaches one idea, with no timer",
-        "Math nests: share cookies, make ten, double, and split — no lives",
-        "Think nests start with five lives; a life returns about every 30 minutes",
-        "Watch an optional ad for two lives",
-        "English and Simplified Chinese",
-        "Free with ads — no account and no in-app purchase"
+        "Math picnic: join, share, make ten, double, and split",
+        "Daily practice, and a weekly mix of 50 nests",
+        "Five lives. One returns about every 30 minutes, or watch an ad for one life",
+        "Optional monthly Plus and Full memberships",
+        "English and Simplified Chinese. No account"
       ],
       "locales": {
         "zh-Hans": {
@@ -748,13 +748,13 @@
           "blurb": "给孩子的短思考巢和数学野餐。",
           "category": "游戏 · 益智",
           "highlights": [
-            "思考巢：走回家、找不同、看规律、平衡跷跷板等",
+            "思考世界：走回家、找不同、看规律、平衡跷跷板等",
             "每个世界只教一个想法，没有计时",
-            "数学巢：分饼干、凑十、加倍、拆分 — 不扣生命",
-            "思考巢从五条生命开始，大约每 30 分钟恢复一条",
-            "可看一条广告恢复两条生命",
-            "英文与简体中文",
-            "免费含广告 — 无需账号，无内购"
+            "数学野餐：合在一起、分享、凑十、加倍、拆分",
+            "每日练习，以及每周 50 个巢",
+            "五条生命。大约每 30 分钟恢复一条，或看广告恢复一条",
+            "可选月费 Plus 与 Full 会员",
+            "英文与简体中文。无需账号"
           ]
         }
       },

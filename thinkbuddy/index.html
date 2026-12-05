@@ -161,7 +161,7 @@
     </header>
     <header>
       <h1>Privacy Policy</h1>
-      <p class="meta"><strong>Think Buddy</strong><br />Effective date: November 4, 2026 · Last updated: November 4, 2026</p>
+      <p class="meta"><strong>Think Buddy</strong><br />Effective date: November 4, 2026 · Last updated: November 12, 2026</p>
     </header>
     <div class="card">
       <p style="margin:0">This Privacy Policy describes how <strong>Mobile@SG</strong> (“we”, “us”, or “our”) handles information in connection with the mobile application <strong>Think Buddy</strong> (the “App”) on the Apple App Store (iPhone and iPad) and Google Play (Android). Most sections apply to both. Where the two versions behave differently, this page says so under <strong>iPhone and iPad</strong> and <strong>Android</strong>.</p>
@@ -176,30 +176,27 @@
         <tr><td>Account required</td><td>No</td><td>No</td></tr>
         <tr><td>Contains ads</td><td>Yes (Google AdMob)</td><td>Yes (Google AdMob)</td></tr>
         <tr><td>Ad requests marked child-directed, max rating G</td><td>Yes</td><td>Yes</td></tr>
-        <tr><td>Our own server</td><td>None</td><td>Yes, for the lives balance (random install ID)</td></tr>
-        <tr><td>Advertising identifier (IDFA / Android advertising ID)</td><td>Not requested. No App Tracking prompt</td><td>Not used. The advertising-ID permission is removed</td></tr>
+        <tr><td>Our own server</td><td>Yes, lives balance and membership status (random install ID)</td><td>Yes, lives balance and membership status (random install ID)</td></tr>
+        <tr><td>Advertising identifier (IDFA / Android advertising ID)</td><td>A tracking prompt may appear. Child-directed requests do not use it for interest-based ads</td><td>Not used. The advertising-ID permission is removed</td></tr>
         <tr><td>Sells personal data</td><td>No</td><td>No</td></tr>
       </tbody>
     </table>
     <h2>3. Information stored on your device</h2>
     <p>The App does not ask for a name, email address, photo, phone number, or location. Nest stars and progress, the chosen language, buddy color, and the sound and haptics settings are stored only on the device.</p>
-    <h3>iPhone and iPad</h3>
-    <p>The lives (hearts) count is also stored only on the device. The App has no account and does not send any of this to us.</p>
-    <h3>Android</h3>
-    <p>The Android App creates a random install identifier. It is not your name or your advertising ID. The identifier and your Think-mode lives balance are saved on our server (<code>thinkbuddy-api.mobilesg.org</code>) over HTTPS so lives can be kept and rewarded ads can be verified.</p>
+    <p>On iPhone, iPad, and Android, the App creates a random install identifier. It is not your name or your advertising ID. That identifier, your lives balance, and your membership status (Free, Plus, or Full) are saved on our server (<code>thinkbuddy-api.mobilesg.org</code>) over HTTPS so lives can be kept, rewarded ads can be verified, and a subscription can be confirmed. Nest stars, language, buddy color, and sound settings stay on the device.</p>
     <h2>4. Advertising and Google’s data collection</h2>
     <p>The App shows ads from Google AdMob through the Google Mobile Ads SDK. Every ad request is marked as child-directed (“tag for child-directed treatment”), and ad content is limited to a general-audience (G) rating. Interest-based ads are not used.</p>
     <p>When an ad is requested or shown, Google’s SDK collects some information from the device itself, such as device and app information, the IP address, and ad interactions. Google uses it to serve, measure, and protect ads and handles it under its own policies: the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>. We do not receive that information from Google in a form that identifies you.</p>
     <p>The App’s Apple privacy details list two types this SDK collects: <strong>Advertising Data</strong> and <strong>Product Interaction</strong>. Both are used for third-party advertising, are not linked to your identity, and are not used for tracking.</p>
     <h3>iPhone and iPad</h3>
     <ul>
-      <li>Ad formats: a banner at the bottom of the screen, plus an optional rewarded ad. You choose to watch the rewarded ad from the “no lives left” screen to get 2 lives. Nothing is lost if you skip it. There are no full-screen ads between nests.</li>
-      <li>The App does not show the App Tracking Transparency prompt and does not request the advertising identifier (IDFA).</li>
+      <li>Ad formats: a banner, an occasional full-screen ad after a finished nest, and an optional rewarded ad. You choose to watch the rewarded ad from the “no lives left” screen to get 1 life. Nothing is lost if you skip it.</li>
+      <li>The App may show the App Tracking Transparency prompt. If you deny it, play still works. Child-directed ad requests do not use the advertising identifier for interest-based ads.</li>
       <li>The App does not show its own ad-consent form. Ad requests are child-directed, as described above.</li>
     </ul>
     <h3>Android</h3>
     <ul>
-      <li>Ad formats: banner, full-screen (interstitial), and an optional rewarded ad that restores Think-mode lives.</li>
+      <li>Ad formats: banner, full-screen (interstitial), and an optional rewarded ad that restores one life.</li>
       <li>The advertising-ID permission is removed from the App, so the advertising ID is not used.</li>
       <li>When you finish a rewarded ad, the random install identifier is passed to Google as the rewarded-ad verification user ID, so our server can confirm the reward.</li>
     </ul>
@@ -209,7 +206,7 @@
     <ul>
       <li>Running the puzzles and saving progress on the device</li>
       <li>Showing ads through Google AdMob</li>
-      <li>Android only: keeping the lives balance and verifying rewarded ads</li>
+      <li>Keeping the lives balance, verifying rewarded ads, and confirming a membership</li>
       <li>Replying to email you send us</li>
     </ul>
     <h2>7. Third-party services</h2>
@@ -217,7 +214,8 @@
       <thead><tr><th>Service</th><th>Platforms</th><th>Purpose</th><th>Privacy information</th></tr></thead>
       <tbody>
         <tr><td>Google AdMob (Google Mobile Ads SDK)</td><td>iPhone, iPad, Android</td><td>Ads</td><td><a href="https://policies.google.com/privacy">Google Privacy Policy</a></td></tr>
-        <tr><td>Our API (<code>thinkbuddy-api.mobilesg.org</code>)</td><td>Android</td><td>Lives balance</td><td>This policy</td></tr>
+        <tr><td>Our API (<code>thinkbuddy-api.mobilesg.org</code>)</td><td>iPhone, iPad, Android</td><td>Lives balance and membership status</td><td>This policy</td></tr>
+        <tr><td>Apple In-App Purchase / Google Play Billing</td><td>iPhone, iPad, Android</td><td>Optional monthly membership</td><td>Apple and Google payment policies</td></tr>
       </tbody>
     </table>
     <p>The App has no analytics or crash-reporting SDK.</p>
@@ -227,21 +225,18 @@
       <li><strong>Android:</strong> internet and network state (to load ads and lives data) and vibration (short feedback on some moves). There is no camera, photos, microphone, location, or contacts permission.</li>
     </ul>
     <h2>9. Purchases and payments</h2>
-    <p>The App is free and has no in-app purchases.</p>
+    <p>The App is free to download and has ads. Optional monthly memberships, Plus and Full, are sold in the App. Apple or Google processes the payment. We do not receive your full payment card number. We receive a purchase receipt or token, with the random install identifier, so our server can confirm the membership and its end date.</p>
     <h2>10. Children’s privacy</h2>
     <p>Think Buddy’s puzzles are suitable for young children. We do not knowingly collect personal information, such as a name, email address, photo, or location, from children or anyone else through the App. Because children may use the App, every ad request is marked as child-directed and limited to G-rated content. Google is told to treat these requests under its child-directed policies, which are meant to meet the U.S. Children’s Online Privacy Protection Act (COPPA). Interest-based ads and the advertising identifier are not used.</p>
     <p>On Android, the random install identifier described above is stored for the lives feature. A parent or guardian can ask us to delete it (see section 12). If you believe a child has sent us personal information, for example by email, contact <a href="mailto:mobileatsg@gmail.com">mobileatsg@gmail.com</a> and we will delete it.</p>
     <h2>11. Data retention</h2>
     <ul>
       <li><strong>On the device:</strong> kept until you reset progress or delete the App.</li>
-      <li><strong>Android server record:</strong> the install identifier and lives balance are kept until you ask us to delete them.</li>
+      <li><strong>Server record:</strong> the install identifier, lives balance, and membership status are kept until you ask us to delete them.</li>
       <li><strong>Google:</strong> keeps ad data under its own policies (see section 4).</li>
     </ul>
     <h2>12. Deleting your data</h2>
-    <h3>iPhone and iPad</h3>
-    <p>We hold no data about you. To clear progress, open <strong>Settings → Reset progress</strong>. Deleting the App removes everything it stored on the device.</p>
-    <h3>Android</h3>
-    <p>Uninstalling the App removes data stored on the device. To delete the lives record on our server, email <a href="mailto:mobileatsg@gmail.com">mobileatsg@gmail.com</a> with the subject “Data deletion request — Think Buddy”.</p>
+    <p>To clear progress on the device, open <strong>Settings → Reset progress</strong>. Deleting the App removes what it stored on the device. To delete the lives and membership record on our server, email <a href="mailto:mobileatsg@gmail.com">mobileatsg@gmail.com</a> with the subject “Data deletion request — Think Buddy”.</p>
     <h2>13. Data sharing and sale</h2>
     <p>We do <strong>not sell</strong> personal information. We do not share personal information with third parties for their own marketing. The only third party is Google AdMob, as described in section 4.</p>
     <h2>14. Security</h2>
