@@ -651,13 +651,16 @@
           <span class="label" data-i18n="labelX">X</span>
           <a class="value" id="contact-x" href="https://x.com/mobileatsg" target="_blank" rel="noopener noreferrer">@mobileatsg</a>
         </div>
+        <div class="contact-item">
+          <span class="label" data-i18n="labelYouTube">YouTube</span>
+          <a class="value" id="contact-youtube" href="https://www.youtube.com/@MobileSG.X" target="_blank" rel="noopener noreferrer">@MobileSG.X</a>
+        </div>
       </div>
     </section>
 
     <footer>
-      <span>© <span id="year">2026</span></span>
+      <span>© <span id="year">2026</span> Mobile@SG</span>
       <a href="https://x.com/mobileatsg" id="footer-x" target="_blank" rel="noopener noreferrer">@mobileatsg</a>
-      <a href="https://www.youtube.com/@MobileSG.X" id="footer-youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
       <span data-i18n="footerLegal">App Store &amp; Google Play are trademarks of their respective owners.</span>
     </footer>
   </div>
@@ -700,6 +703,7 @@
           labelEmail: "Support email",
           labelWebsite: "Website",
           labelX: "X",
+          labelYouTube: "YouTube",
           labelDeveloper: "Developer",
           footerLegal: "App Store & Google Play are trademarks of their respective owners.",
           appCountOne: "1 app",
@@ -747,6 +751,7 @@
           labelEmail: "支持邮箱",
           labelWebsite: "网站",
           labelX: "X",
+          labelYouTube: "YouTube",
           labelDeveloper: "开发者",
           footerLegal: "App Store 与 Google Play 为其各自所有者的商标。",
           appCountOne: "1 个应用",
@@ -1148,10 +1153,10 @@
           footerX.href = pub.xUrl;
           footerX.textContent = pub.xHandle || xLink.textContent;
         }
-        var footerYt = document.getElementById("footer-youtube");
-        if (pub.youtubeUrl && footerYt) {
-          footerYt.href = pub.youtubeUrl;
-          footerYt.textContent = "YouTube";
+        var yt = document.getElementById("contact-youtube");
+        if (pub.youtubeUrl && yt) {
+          yt.href = pub.youtubeUrl;
+          yt.textContent = pub.youtubeHandle || "@MobileSG.X";
         }
       }
 
