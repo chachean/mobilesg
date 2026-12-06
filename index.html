@@ -229,6 +229,26 @@
       width: 100%;
     }
 
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      color: inherit;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .video-card:hover { text-decoration: none; border-color: #3a4d66; background: var(--surface-hover); }
+    .video-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b1016; display: block; }
+    .video-card span { padding: 0 0.9rem 0.9rem; font-size: 0.95rem; font-weight: 600; }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -578,6 +598,7 @@
       </a>
       <nav class="nav" aria-label="Site">
         <a href="#apps" data-i18n="navApps">Apps</a>
+        <a href="#videos" data-i18n="navVideos">Videos</a>
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
         <div class="lang-switch" role="group" aria-label="Language">
@@ -615,6 +636,28 @@
       </div>
       <div id="apps-status" class="status" role="status" data-i18n="loadingApps">Loading apps…</div>
       <div class="grid" id="apps-grid" hidden></div>
+    </section>
+
+    <section class="section" id="videos" aria-labelledby="videos-title">
+      <h2 id="videos-title" data-i18n="videosTitle">Latest videos</h2>
+      <div class="video-grid">
+        <a class="video-card" href="https://www.youtube.com/watch?v=veKS5_bScn4" target="_blank" rel="noopener noreferrer">
+          <img src="https://i.ytimg.com/vi/veKS5_bScn4/hqdefault.jpg" alt="" width="480" height="360" />
+          <span>Axiom — How to Play: Meet the 15 Verbs of the Number-Walking Puzzle</span>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=lrD_IwSpq_A" target="_blank" rel="noopener noreferrer">
+          <img src="https://i.ytimg.com/vi/lrD_IwSpq_A/hqdefault.jpg" alt="" width="480" height="360" />
+          <span>Stock@SG — Watchlist, Price Alerts, Charts &amp; News for the Local Market</span>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=RZzOEBBY2ZE" target="_blank" rel="noopener noreferrer">
+          <img src="https://i.ytimg.com/vi/RZzOEBBY2ZE/hqdefault.jpg" alt="" width="480" height="360" />
+          <span>TOTO Match — Check Singapore TOTO and Malaysia Sports Toto tickets from a photo</span>
+        </a>
+        <a class="video-card" href="https://www.youtube.com/watch?v=W7ZgxSKc5cI" target="_blank" rel="noopener noreferrer">
+          <img src="https://i.ytimg.com/vi/W7ZgxSKc5cI/hqdefault.jpg" alt="" width="480" height="360" />
+          <span>4D Match — Check Singapore and Malaysia 4D slips from a photo</span>
+        </a>
+      </div>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
@@ -684,6 +727,8 @@
         en: {
           brandTagline: "iOS & Android apps",
           navApps: "Apps",
+          navVideos: "Videos",
+          videosTitle: "Latest videos",
           navAbout: "About",
           navContact: "Contact",
           heroEyebrow: "Developer · Publisher",
@@ -731,6 +776,8 @@
         "zh-Hans": {
           brandTagline: "iOS 与 Android 应用",
           navApps: "应用",
+          navVideos: "视频",
+          videosTitle: "最新视频",
           navAbout: "关于",
           navContact: "联系",
           heroEyebrow: "开发者 · 发行商",
