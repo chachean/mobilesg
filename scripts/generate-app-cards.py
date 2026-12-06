@@ -24,6 +24,8 @@ APPLE_SVG = """<svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><pa
 
 GOOGLE_SVG = """<svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M3.6 2.2 13.3 12 3.6 21.8A2.1 2.1 0 0 1 3 20.1V3.9c0-.7.2-1.3.6-1.7z"/><path fill="#FBBC04" d="m13.3 12 2.7-2.7 4.2 2.4c.7.4.7 1.5 0 1.9l-4.2 2.4L13.3 12z"/><path fill="#4285F4" d="M13.3 12 3.6 2.2A2.3 2.3 0 0 1 5.1 2l11.2 6.5L13.3 12z"/><path fill="#34A853" d="M13.3 12 16.3 15.5 5.1 22a2.3 2.3 0 0 1-1.5-.2L13.3 12z"/></svg>"""
 
+YOUTUBE_SVG = """<svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0033" d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6z"/><path fill="#fff" d="M9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg>"""
+
 
 def esc(s: str | None) -> str:
     return html.escape(s or "", quote=True)
@@ -111,7 +113,8 @@ def render_card(app: dict, publisher: dict) -> str:
             "allApps": "All apps",
             "brandTagline": "iOS & Android apps",
             "support": "Support",
-            "watchVideo": "Watch on YouTube",
+            "watchVideo": "Promo video",
+            "watchTop": "Watch the",
             "youtube": "YouTube",
             "comingSoon": "Coming soon",
             "downloadOn": "Download on the",
@@ -131,7 +134,8 @@ def render_card(app: dict, publisher: dict) -> str:
             "allApps": "全部应用",
             "brandTagline": "iOS 与 Android 应用",
             "support": "支持",
-            "watchVideo": "在 YouTube 观看",
+            "watchVideo": "宣传视频",
+            "watchTop": "观看",
             "youtube": "YouTube",
             "comingSoon": "即将推出",
             "downloadOn": "下载自",
@@ -186,14 +190,13 @@ def render_card(app: dict, publisher: dict) -> str:
         else ""
     )
 
-    video = ""
+    video_btn = ""
     if youtube:
-        vid = youtube.split("v=")[-1].split("&")[0]
-        thumb = f"https://i.ytimg.com/vi/{esc(vid)}/hqdefault.jpg"
-        video = (
-            f'<a class="yt" id="el-youtube" href="{esc(youtube)}" target="_blank" rel="noopener noreferrer">'
-            f'<img src="{thumb}" alt="" width="480" height="270" />'
-            f'<span data-i18n-yt>Watch on YouTube</span></a>'
+        video_btn = (
+            f'<a class="store-btn store-promo" id="el-youtube" href="{esc(youtube)}" target="_blank" rel="noopener noreferrer">'
+            f"{YOUTUBE_SVG}"
+            f'<span class="store-text"><span class="store-top" data-i18n-yt-top>Watch the</span>'
+            f'<span class="store-name" data-i18n-yt>Promo video</span></span></a>'
         )
     channel_link = (
         f'<a id="el-channel" href="{esc(channel)}" target="_blank" rel="noopener noreferrer">YouTube</a>'
@@ -204,9 +207,8 @@ def render_card(app: dict, publisher: dict) -> str:
         f'<div class="banner-wrap">'
         f'<img class="banner" src="{esc(feature)}" alt="" width="{banner_w}" height="{banner_h}" />'
         f"</div>"
-        f"{video}"
         if feature != SITE + "/"
-        else video
+        else ""
     )
 
     return f"""<!DOCTYPE html>
@@ -365,26 +367,6 @@ def render_card(app: dict, publisher: dict) -> str:
       object-fit: contain;
       object-position: center;
     }}
-    .yt {{
-      display: grid;
-      grid-template-columns: 168px 1fr;
-      gap: .9rem;
-      align-items: center;
-      margin: -0.4rem 0 1.1rem;
-      padding: .7rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      color: inherit;
-      text-decoration: none;
-    }}
-    .yt:hover {{ text-decoration: none; border-color: #3a4d66; }}
-    .yt img {{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }}
-    .yt span {{ font-weight: 650; }}
-    @media (max-width: 560px) {{
-      .yt {{ grid-template-columns: 1fr; }}
-    }}
-
     .hero {{
       display: grid;
       gap: 1.15rem;
@@ -594,6 +576,7 @@ def render_card(app: dict, publisher: dict) -> str:
         <div class="btns">
           {ios_btn}
           {and_btn}
+          {video_btn}
         </div>
       </div>
     </section>
@@ -675,7 +658,9 @@ def render_card(app: dict, publisher: dict) -> str:
     var sup = document.getElementById("el-support");
     if (sup) sup.textContent = L.support || "Support";
     var yt = document.querySelector("[data-i18n-yt]");
-    if (yt) yt.textContent = L.watchVideo || "Watch on YouTube";
+    if (yt) yt.textContent = L.watchVideo || "Promo video";
+    var ytTop = document.querySelector("[data-i18n-yt-top]");
+    if (ytTop) ytTop.textContent = L.watchTop || "Watch the";
     var channel = document.getElementById("el-channel");
     if (channel) channel.textContent = L.youtube || "YouTube";
     document.title = L.name + " — Mobile@SG";
