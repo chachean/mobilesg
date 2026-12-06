@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-07",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -11,7 +11,9 @@
     "website": "/",
     "supportEmail": "mobileatsg@gmail.com",
     "xUrl": "https://x.com/mobileatsg",
-    "xHandle": "@mobileatsg"
+    "xHandle": "@mobileatsg",
+    "youtubeUrl": "https://www.youtube.com/@MobileSG.X",
+    "youtubeHandle": "Mobile@SG"
   },
   "policy": {
     "websiteShowStatuses": [
@@ -85,7 +87,8 @@
       ],
       "featureGraphicPath": "assets/apps/feature/stocksg.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/stocksg.png",
-      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/stocksg.png"
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/stocksg.png",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lrD_IwSpq_A"
     },
     {
       "id": "sudoku",
@@ -430,7 +433,8 @@
       ],
       "featureGraphicPath": "assets/apps/feature/totomatch.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/totomatch.png",
-      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/totomatch.png"
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/totomatch.png",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RZzOEBBY2ZE"
     },
     {
       "id": "fourdmatch",
@@ -487,7 +491,8 @@
       ],
       "featureGraphicPath": "assets/apps/feature/fourdmatch.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/fourdmatch.png",
-      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/fourdmatch.png"
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/fourdmatch.png",
+      "youtubeUrl": "https://www.youtube.com/watch?v=W7ZgxSKc5cI"
     },
     {
       "id": "commutesg",
@@ -658,7 +663,8 @@
       },
       "featureGraphicPath": "assets/apps/feature/axiom.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/axiom.png",
-      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/axiom.png"
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/axiom.png",
+      "youtubeUrl": "https://www.youtube.com/watch?v=veKS5_bScn4"
     },
     {
       "id": "parkingescape",

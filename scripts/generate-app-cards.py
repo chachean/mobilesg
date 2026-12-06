@@ -90,6 +90,8 @@ def render_card(app: dict, publisher: dict) -> str:
     platforms = app.get("platforms") or []
     highlights = app.get("highlights") or []
     zh_highlights = zh.get("highlights") or highlights
+    youtube = (app.get("youtubeUrl") or "").strip()
+    channel = (publisher.get("youtubeUrl") or "").strip()
 
     ios_st = status.get("ios") if "ios" in platforms else None
     and_st = status.get("android") if "android" in platforms else None
@@ -109,6 +111,8 @@ def render_card(app: dict, publisher: dict) -> str:
             "allApps": "All apps",
             "brandTagline": "iOS & Android apps",
             "support": "Support",
+            "watchVideo": "Watch on YouTube",
+            "youtube": "YouTube",
             "comingSoon": "Coming soon",
             "downloadOn": "Download on the",
             "getItOn": "Get it on",
@@ -127,6 +131,8 @@ def render_card(app: dict, publisher: dict) -> str:
             "allApps": "全部应用",
             "brandTagline": "iOS 与 Android 应用",
             "support": "支持",
+            "watchVideo": "在 YouTube 观看",
+            "youtube": "YouTube",
             "comingSoon": "即将推出",
             "downloadOn": "下载自",
             "getItOn": "获取于",
@@ -180,12 +186,27 @@ def render_card(app: dict, publisher: dict) -> str:
         else ""
     )
 
+    video = ""
+    if youtube:
+        vid = youtube.split("v=")[-1].split("&")[0]
+        thumb = f"https://i.ytimg.com/vi/{esc(vid)}/hqdefault.jpg"
+        video = (
+            f'<a class="yt" id="el-youtube" href="{esc(youtube)}" target="_blank" rel="noopener noreferrer">'
+            f'<img src="{thumb}" alt="" width="480" height="270" />'
+            f'<span data-i18n-yt>Watch on YouTube</span></a>'
+        )
+    channel_link = (
+        f'<a id="el-channel" href="{esc(channel)}" target="_blank" rel="noopener noreferrer">YouTube</a>'
+        if channel
+        else ""
+    )
     banner = (
         f'<div class="banner-wrap">'
         f'<img class="banner" src="{esc(feature)}" alt="" width="{banner_w}" height="{banner_h}" />'
         f"</div>"
+        f"{video}"
         if feature != SITE + "/"
-        else ""
+        else video
     )
 
     return f"""<!DOCTYPE html>
@@ -343,6 +364,25 @@ def render_card(app: dict, publisher: dict) -> str:
       aspect-ratio: {banner_w} / {banner_h};
       object-fit: contain;
       object-position: center;
+    }}
+    .yt {{
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: .9rem;
+      align-items: center;
+      margin: -0.4rem 0 1.1rem;
+      padding: .7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: inherit;
+      text-decoration: none;
+    }}
+    .yt:hover {{ text-decoration: none; border-color: #3a4d66; }}
+    .yt img {{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }}
+    .yt span {{ font-weight: 650; }}
+    @media (max-width: 560px) {{
+      .yt {{ grid-template-columns: 1fr; }}
     }}
 
     .hero {{
@@ -568,6 +608,7 @@ def render_card(app: dict, publisher: dict) -> str:
         <a id="el-privacy" href="{esc(privacy)}">Privacy policy</a>
         <a id="el-all-apps" href="/">All apps</a>
         <a id="el-support" href="mailto:{esc(support)}">Support</a>
+        {channel_link}
       </p>
     </section>
 
@@ -633,6 +674,10 @@ def render_card(app: dict, publisher: dict) -> str:
     if (tag) tag.textContent = L.brandTagline || "iOS & Android apps";
     var sup = document.getElementById("el-support");
     if (sup) sup.textContent = L.support || "Support";
+    var yt = document.querySelector("[data-i18n-yt]");
+    if (yt) yt.textContent = L.watchVideo || "Watch on YouTube";
+    var channel = document.getElementById("el-channel");
+    if (channel) channel.textContent = L.youtube || "YouTube";
     document.title = L.name + " — Mobile@SG";
     document.documentElement.lang = loc === "zh-Hans" ? "zh-Hans" : "en";
     var ul = document.getElementById("el-features");

@@ -154,6 +154,25 @@
       object-fit: contain;
       object-position: center;
     }
+    .yt {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: .9rem;
+      align-items: center;
+      margin: -0.4rem 0 1.1rem;
+      padding: .7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .yt:hover { text-decoration: none; border-color: #3a4d66; }
+    .yt img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }
+    .yt span { font-weight: 650; }
+    @media (max-width: 560px) {
+      .yt { grid-template-columns: 1fr; }
+    }
 
     .hero {
       display: grid;
@@ -351,7 +370,7 @@
       </nav>
     </header>
 
-    <div class="banner-wrap"><img class="banner" src="https://mobilesg.org/assets/apps/feature/stocksg.png" alt="" width="2048" height="1000" /></div>
+    <div class="banner-wrap"><img class="banner" src="https://mobilesg.org/assets/apps/feature/stocksg.png" alt="" width="2048" height="1000" /></div><a class="yt" id="el-youtube" href="https://www.youtube.com/watch?v=lrD_IwSpq_A" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/lrD_IwSpq_A/hqdefault.jpg" alt="" width="480" height="270" /><span data-i18n-yt>Watch on YouTube</span></a>
 
     <section class="hero">
       <div class="icon-wrap">
@@ -378,12 +397,13 @@
         <a id="el-privacy" href="https://mobilesg.org/stocksg/">Privacy policy</a>
         <a id="el-all-apps" href="/">All apps</a>
         <a id="el-support" href="mailto:mobileatsg@gmail.com">Support</a>
+        <a id="el-channel" href="https://www.youtube.com/@MobileSG.X" target="_blank" rel="noopener noreferrer">YouTube</a>
       </p>
     </section>
 
     <footer class="note">App Store &amp; Google Play are trademarks of their respective owners.</footer>
   </div>
-  <script type="application/json" id="app-data">{"id": "stocksg", "en": {"name": "Stock@SG", "blurb": "SGX watchlist, world indices, commodities, news, and price alerts.", "category": "Finance", "tagline": "SGX watchlist, world indices, commodities, news, and price alerts.", "highlights": ["Watchlist — favourite SGX stocks, with the Straits Times Index at the top. Pin up to 5", "World indices — sort by biggest gainers or losers. Pin up to 5", "Commodities — price, change, volume, and open interest. Summary, News, and Historical", "Market movers — volume, gainers, and losers", "News, dividends, and candlestick charts", "Price alerts when a price hits your level", "Short summary on a stock or an announcement. Not investment advice"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "Stock@SG", "blurb": "新交所自选股、世界指数、商品、新闻与价格提醒。", "category": "金融", "tagline": "新交所自选股、世界指数、商品、新闻与价格提醒。", "highlights": ["自选股 — 关注 SGX 股票，海峡时报指数在最上方，最多置顶 5 个", "世界指数 — 按涨跌幅排序，最多置顶 5 个", "商品 — 价格、涨跌、成交量与未平仓量；摘要、新闻与历史", "市场动向 — 成交量、涨幅与跌幅", "新闻、股息与多周期 K 线", "价格提醒 — 到达设定价格时推送", "个股或公告的简短摘要。不是投资建议"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": "https://apps.apple.com/sg/app/id6797962092", "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.stocksg", "privacyUrl": "https://mobilesg.org/stocksg/", "shareUrl": "https://mobilesg.org/apps/stocksg/", "iosStatus": "Published", "androidStatus": "Published"}</script>
+  <script type="application/json" id="app-data">{"id": "stocksg", "en": {"name": "Stock@SG", "blurb": "SGX watchlist, world indices, commodities, news, and price alerts.", "category": "Finance", "tagline": "SGX watchlist, world indices, commodities, news, and price alerts.", "highlights": ["Watchlist — favourite SGX stocks, with the Straits Times Index at the top. Pin up to 5", "World indices — sort by biggest gainers or losers. Pin up to 5", "Commodities — price, change, volume, and open interest. Summary, News, and Historical", "Market movers — volume, gainers, and losers", "News, dividends, and candlestick charts", "Price alerts when a price hits your level", "Short summary on a stock or an announcement. Not investment advice"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "watchVideo": "Watch on YouTube", "youtube": "YouTube", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "Stock@SG", "blurb": "新交所自选股、世界指数、商品、新闻与价格提醒。", "category": "金融", "tagline": "新交所自选股、世界指数、商品、新闻与价格提醒。", "highlights": ["自选股 — 关注 SGX 股票，海峡时报指数在最上方，最多置顶 5 个", "世界指数 — 按涨跌幅排序，最多置顶 5 个", "商品 — 价格、涨跌、成交量与未平仓量；摘要、新闻与历史", "市场动向 — 成交量、涨幅与跌幅", "新闻、股息与多周期 K 线", "价格提醒 — 到达设定价格时推送", "个股或公告的简短摘要。不是投资建议"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "watchVideo": "在 YouTube 观看", "youtube": "YouTube", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": "https://apps.apple.com/sg/app/id6797962092", "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.stocksg", "privacyUrl": "https://mobilesg.org/stocksg/", "shareUrl": "https://mobilesg.org/apps/stocksg/", "iosStatus": "Published", "androidStatus": "Published"}</script>
   <script>
 (function () {
   var data = JSON.parse(document.getElementById("app-data").textContent);
@@ -443,6 +463,10 @@
     if (tag) tag.textContent = L.brandTagline || "iOS & Android apps";
     var sup = document.getElementById("el-support");
     if (sup) sup.textContent = L.support || "Support";
+    var yt = document.querySelector("[data-i18n-yt]");
+    if (yt) yt.textContent = L.watchVideo || "Watch on YouTube";
+    var channel = document.getElementById("el-channel");
+    if (channel) channel.textContent = L.youtube || "YouTube";
     document.title = L.name + " — Mobile@SG";
     document.documentElement.lang = loc === "zh-Hans" ? "zh-Hans" : "en";
     var ul = document.getElementById("el-features");
