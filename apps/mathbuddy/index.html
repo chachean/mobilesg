@@ -378,13 +378,12 @@
         <a id="el-privacy" href="https://mobilesg.org/mathbuddy/">Privacy policy</a>
         <a id="el-all-apps" href="/">All apps</a>
         <a id="el-support" href="mailto:mobileatsg@gmail.com">Support</a>
-        <a id="el-channel" href="https://www.youtube.com/@MobileSG.X" target="_blank" rel="noopener noreferrer">YouTube</a>
       </p>
     </section>
 
     <footer class="note">App Store &amp; Google Play are trademarks of their respective owners.</footer>
   </div>
-  <script type="application/json" id="app-data">{"id": "mathbuddy", "en": {"name": "Math Buddy Kids", "blurb": "Kids math ages 5–12 · daily practice, videos & mini games · EN & 中文", "category": "Education", "tagline": "Kids math ages 5–12 · daily practice, videos & mini games · EN & 中文", "highlights": ["Daily math tasks for ages 5–12", "Teaching videos and step-by-step guides", "Cute questions with shapes, stars, and more", "Mini games with a play-time bank (+minutes per finished task)", "Snake, Critter Match, Jump Run, Pixel Color, Tic Tac Toe, Sudoku, Chess & Chinese Chess", "English & Simplified Chinese"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "watchVideo": "Promo video", "watchTop": "Watch the", "youtube": "YouTube", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "数学小伙伴", "blurb": "5–12岁数学练习 · 每日练习、教学影片与小游戏 · 中英双语", "category": "教育", "tagline": "5–12岁数学练习 · 每日练习、教学影片与小游戏 · 中英双语", "highlights": ["5–12岁每日数学任务", "教学影片与分步指南", "可爱题目与形状学习", "小游戏时长库：每完成一项任务获得分钟数", "贪吃蛇、配对、跳跃、像素涂色、井字棋、数独、国际象棋、中国象棋", "英文与简体中文"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "watchVideo": "宣传视频", "watchTop": "观看", "youtube": "YouTube", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": null, "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.mathbuddy", "privacyUrl": "https://mobilesg.org/mathbuddy/", "shareUrl": "https://mobilesg.org/apps/mathbuddy/", "iosStatus": "InProcess", "androidStatus": "InProcess"}</script>
+  <script type="application/json" id="app-data">{"id": "mathbuddy", "en": {"name": "Math Buddy Kids", "blurb": "Kids math ages 5–12 · daily practice, videos & mini games · EN & 中文", "category": "Education", "tagline": "Kids math ages 5–12 · daily practice, videos & mini games · EN & 中文", "highlights": ["Daily math tasks for ages 5–12", "Teaching videos and step-by-step guides", "Cute questions with shapes, stars, and more", "Mini games with a play-time bank (+minutes per finished task)", "Snake, Critter Match, Jump Run, Pixel Color, Tic Tac Toe, Sudoku, Chess & Chinese Chess", "English & Simplified Chinese"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "watchVideo": "Promo video", "watchTop": "Watch the", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "数学小伙伴", "blurb": "5–12岁数学练习 · 每日练习、教学影片与小游戏 · 中英双语", "category": "教育", "tagline": "5–12岁数学练习 · 每日练习、教学影片与小游戏 · 中英双语", "highlights": ["5–12岁每日数学任务", "教学影片与分步指南", "可爱题目与形状学习", "小游戏时长库：每完成一项任务获得分钟数", "贪吃蛇、配对、跳跃、像素涂色、井字棋、数独、国际象棋、中国象棋", "英文与简体中文"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "watchVideo": "宣传视频", "watchTop": "观看", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": null, "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.mathbuddy", "privacyUrl": "https://mobilesg.org/mathbuddy/", "shareUrl": "https://mobilesg.org/apps/mathbuddy/", "iosStatus": "InProcess", "androidStatus": "InProcess"}</script>
   <script>
 (function () {
   var data = JSON.parse(document.getElementById("app-data").textContent);
@@ -448,8 +447,6 @@
     if (yt) yt.textContent = L.watchVideo || "Promo video";
     var ytTop = document.querySelector("[data-i18n-yt-top]");
     if (ytTop) ytTop.textContent = L.watchTop || "Watch the";
-    var channel = document.getElementById("el-channel");
-    if (channel) channel.textContent = L.youtube || "YouTube";
     document.title = L.name + " — Mobile@SG";
     document.documentElement.lang = loc === "zh-Hans" ? "zh-Hans" : "en";
     var ul = document.getElementById("el-features");

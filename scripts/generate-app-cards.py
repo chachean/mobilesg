@@ -93,7 +93,6 @@ def render_card(app: dict, publisher: dict) -> str:
     highlights = app.get("highlights") or []
     zh_highlights = zh.get("highlights") or highlights
     youtube = (app.get("youtubeUrl") or "").strip()
-    channel = (publisher.get("youtubeUrl") or "").strip()
 
     ios_st = status.get("ios") if "ios" in platforms else None
     and_st = status.get("android") if "android" in platforms else None
@@ -115,7 +114,6 @@ def render_card(app: dict, publisher: dict) -> str:
             "support": "Support",
             "watchVideo": "Promo video",
             "watchTop": "Watch the",
-            "youtube": "YouTube",
             "comingSoon": "Coming soon",
             "downloadOn": "Download on the",
             "getItOn": "Get it on",
@@ -136,7 +134,6 @@ def render_card(app: dict, publisher: dict) -> str:
             "support": "支持",
             "watchVideo": "宣传视频",
             "watchTop": "观看",
-            "youtube": "YouTube",
             "comingSoon": "即将推出",
             "downloadOn": "下载自",
             "getItOn": "获取于",
@@ -198,11 +195,6 @@ def render_card(app: dict, publisher: dict) -> str:
             f'<span class="store-text"><span class="store-top" data-i18n-yt-top>Watch the</span>'
             f'<span class="store-name" data-i18n-yt>Promo video</span></span></a>'
         )
-    channel_link = (
-        f'<a id="el-channel" href="{esc(channel)}" target="_blank" rel="noopener noreferrer">YouTube</a>'
-        if channel
-        else ""
-    )
     banner = (
         f'<div class="banner-wrap">'
         f'<img class="banner" src="{esc(feature)}" alt="" width="{banner_w}" height="{banner_h}" />'
@@ -591,7 +583,6 @@ def render_card(app: dict, publisher: dict) -> str:
         <a id="el-privacy" href="{esc(privacy)}">Privacy policy</a>
         <a id="el-all-apps" href="/">All apps</a>
         <a id="el-support" href="mailto:{esc(support)}">Support</a>
-        {channel_link}
       </p>
     </section>
 
@@ -661,8 +652,6 @@ def render_card(app: dict, publisher: dict) -> str:
     if (yt) yt.textContent = L.watchVideo || "Promo video";
     var ytTop = document.querySelector("[data-i18n-yt-top]");
     if (ytTop) ytTop.textContent = L.watchTop || "Watch the";
-    var channel = document.getElementById("el-channel");
-    if (channel) channel.textContent = L.youtube || "YouTube";
     document.title = L.name + " — Mobile@SG";
     document.documentElement.lang = loc === "zh-Hans" ? "zh-Hans" : "en";
     var ul = document.getElementById("el-features");

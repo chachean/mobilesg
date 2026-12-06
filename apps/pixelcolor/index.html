@@ -378,13 +378,12 @@
         <a id="el-privacy" href="https://mobilesg.org/pixelcolor/">Privacy policy</a>
         <a id="el-all-apps" href="/">All apps</a>
         <a id="el-support" href="mailto:mobileatsg@gmail.com">Support</a>
-        <a id="el-channel" href="https://www.youtube.com/@MobileSG.X" target="_blank" rel="noopener noreferrer">YouTube</a>
       </p>
     </section>
 
     <footer class="note">App Store &amp; Google Play are trademarks of their respective owners.</footer>
   </div>
-  <script type="application/json" id="app-data">{"id": "pixelcolor", "en": {"name": "Pixel Color", "blurb": "Cute color-by-number. Free fruits; unlock eggs and vehicles monthly or yearly.", "category": "Entertainment", "tagline": "Cute color-by-number. Free fruits; unlock eggs and vehicles monthly or yearly.", "highlights": ["Cute color-by-number for kids and families", "Fruits stay free, including plain and cute forms", "Eggs and vehicles — try the first of each free", "Optional monthly or yearly unlock for every egg and vehicle", "Zoom, hints, and Fill #", "English & Simplified Chinese"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "watchVideo": "Promo video", "watchTop": "Watch the", "youtube": "YouTube", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "像素填色", "blurb": "可爱数字填色。水果免费；蛋和车辆可按月或按年解锁。", "category": "娱乐", "tagline": "可爱数字填色。水果免费；蛋和车辆可按月或按年解锁。", "highlights": ["适合亲子的可爱数字填色", "水果一直免费，含普通与可爱形态", "蛋和车辆 — 各可免费试第一张", "可选月费或年费，解锁全部蛋和车辆", "缩放、提示与一键填充", "英文与简体中文"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "watchVideo": "宣传视频", "watchTop": "观看", "youtube": "YouTube", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": "https://apps.apple.com/sg/app/id6795452132", "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.pixelcolor", "privacyUrl": "https://mobilesg.org/pixelcolor/", "shareUrl": "https://mobilesg.org/apps/pixelcolor/", "iosStatus": "Published", "androidStatus": "Published"}</script>
+  <script type="application/json" id="app-data">{"id": "pixelcolor", "en": {"name": "Pixel Color", "blurb": "Cute color-by-number. Free fruits; unlock eggs and vehicles monthly or yearly.", "category": "Entertainment", "tagline": "Cute color-by-number. Free fruits; unlock eggs and vehicles monthly or yearly.", "highlights": ["Cute color-by-number for kids and families", "Fruits stay free, including plain and cute forms", "Eggs and vehicles — try the first of each free", "Optional monthly or yearly unlock for every egg and vehicle", "Zoom, hints, and Fill #", "English & Simplified Chinese"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "watchVideo": "Promo video", "watchTop": "Watch the", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "像素填色", "blurb": "可爱数字填色。水果免费；蛋和车辆可按月或按年解锁。", "category": "娱乐", "tagline": "可爱数字填色。水果免费；蛋和车辆可按月或按年解锁。", "highlights": ["适合亲子的可爱数字填色", "水果一直免费，含普通与可爱形态", "蛋和车辆 — 各可免费试第一张", "可选月费或年费，解锁全部蛋和车辆", "缩放、提示与一键填充", "英文与简体中文"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "watchVideo": "宣传视频", "watchTop": "观看", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": "https://apps.apple.com/sg/app/id6795452132", "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.pixelcolor", "privacyUrl": "https://mobilesg.org/pixelcolor/", "shareUrl": "https://mobilesg.org/apps/pixelcolor/", "iosStatus": "Published", "androidStatus": "Published"}</script>
   <script>
 (function () {
   var data = JSON.parse(document.getElementById("app-data").textContent);
@@ -448,8 +447,6 @@
     if (yt) yt.textContent = L.watchVideo || "Promo video";
     var ytTop = document.querySelector("[data-i18n-yt-top]");
     if (ytTop) ytTop.textContent = L.watchTop || "Watch the";
-    var channel = document.getElementById("el-channel");
-    if (channel) channel.textContent = L.youtube || "YouTube";
     document.title = L.name + " — Mobile@SG";
     document.documentElement.lang = loc === "zh-Hans" ? "zh-Hans" : "en";
     var ul = document.getElementById("el-features");

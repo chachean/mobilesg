@@ -578,7 +578,6 @@
       </a>
       <nav class="nav" aria-label="Site">
         <a href="#apps" data-i18n="navApps">Apps</a>
-        <a href="https://www.youtube.com/@MobileSG.X" id="nav-youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
         <div class="lang-switch" role="group" aria-label="Language">
@@ -652,19 +651,11 @@
           <span class="label" data-i18n="labelX">X</span>
           <a class="value" id="contact-x" href="https://x.com/mobileatsg" target="_blank" rel="noopener noreferrer">@mobileatsg</a>
         </div>
-        <div class="contact-item">
-          <span class="label">YouTube</span>
-          <a class="value" id="contact-youtube" href="https://www.youtube.com/@MobileSG.X" target="_blank" rel="noopener noreferrer">Mobile@SG</a>
-        </div>
-        <div class="contact-item">
-          <span class="label" data-i18n="labelDeveloper">Developer</span>
-          <span class="value" id="contact-developer">Mobile@SG</span>
-        </div>
       </div>
     </section>
 
     <footer>
-      <span>© <span id="year">2026</span> Mobile@SG</span>
+      <span>© <span id="year">2026</span></span>
       <a href="https://x.com/mobileatsg" id="footer-x" target="_blank" rel="noopener noreferrer">@mobileatsg</a>
       <a href="https://www.youtube.com/@MobileSG.X" id="footer-youtube" target="_blank" rel="noopener noreferrer">YouTube</a>
       <span data-i18n="footerLegal">App Store &amp; Google Play are trademarks of their respective owners.</span>
@@ -1157,20 +1148,10 @@
           footerX.href = pub.xUrl;
           footerX.textContent = pub.xHandle || xLink.textContent;
         }
-        var yt = document.getElementById("contact-youtube");
         var footerYt = document.getElementById("footer-youtube");
-        var navYt = document.getElementById("nav-youtube");
-        if (pub.youtubeUrl) {
-          if (yt) {
-            yt.href = pub.youtubeUrl;
-            yt.textContent = pub.youtubeHandle || "YouTube";
-          }
-          if (footerYt) footerYt.href = pub.youtubeUrl;
-          if (navYt) navYt.href = pub.youtubeUrl;
-        }
-        if (pub.name) {
-          var dev = document.getElementById("contact-developer");
-          if (dev) dev.textContent = pub.name;
+        if (pub.youtubeUrl && footerYt) {
+          footerYt.href = pub.youtubeUrl;
+          footerYt.textContent = "YouTube";
         }
       }
 
