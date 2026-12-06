@@ -154,6 +154,25 @@
       object-fit: contain;
       object-position: center;
     }
+    .yt {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: .9rem;
+      align-items: center;
+      margin: -0.4rem 0 1.1rem;
+      padding: .7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .yt:hover { text-decoration: none; border-color: #3a4d66; }
+    .yt img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }
+    .yt span { font-weight: 650; }
+    @media (max-width: 560px) {
+      .yt { grid-template-columns: 1fr; }
+    }
 
     .hero {
       display: grid;
@@ -378,12 +397,13 @@
         <a id="el-privacy" href="https://mobilesg.org/rainpause/">Privacy policy</a>
         <a id="el-all-apps" href="/">All apps</a>
         <a id="el-support" href="mailto:mobileatsg@gmail.com">Support</a>
+        <a id="el-channel" href="https://www.youtube.com/@MobileSG.X" target="_blank" rel="noopener noreferrer">YouTube</a>
       </p>
     </section>
 
     <footer class="note">App Store &amp; Google Play are trademarks of their respective owners.</footer>
   </div>
-  <script type="application/json" id="app-data">{"id": "rainpause", "en": {"name": "Rain Pause", "blurb": "A quiet rainy window. Two minutes. No streaks.", "category": "Games · Casual", "tagline": "A quiet rainy window. Two minutes. No streaks.", "highlights": ["Cold open into a rainy window", "Live rain overlay, frost, and tappable drops", "Optional rain sound, haptics, and a breathing ring", "Session lengths: 1 min, 2 min, 5 min, or Stay", "Gentle end card: “That's enough.” Then Another 2 min, Change window, or Done", "Three free windows: Night rain, Morning, Forest", "Optional one-time Quiet Windows unlocks 22 extra scenes"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "雨歇", "blurb": "一扇安静的雨窗。两分钟。没有打卡。", "category": "游戏 · 休闲", "tagline": "一扇安静的雨窗。两分钟。没有打卡。", "highlights": ["冷启动进入雨景小窗", "实时雨丝、霜感与可点雨滴", "可选雨声、触感与呼吸环", "时长：1 分钟、2 分钟、5 分钟或一直待着", "温和结束卡：“够了。”然后可再 2 分钟、换窗口或完成", "三个免费窗口：夜雨、清晨、森林", "可选一次性 Quiet Windows，解锁另 22 个场景"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": "https://apps.apple.com/sg/app/id6807859767", "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.rainpause", "privacyUrl": "https://mobilesg.org/rainpause/", "shareUrl": "https://mobilesg.org/apps/rainpause/", "iosStatus": "Published", "androidStatus": "Published"}</script>
+  <script type="application/json" id="app-data">{"id": "rainpause", "en": {"name": "Rain Pause", "blurb": "A quiet rainy window. Two minutes. No streaks.", "category": "Games · Casual", "tagline": "A quiet rainy window. Two minutes. No streaks.", "highlights": ["Cold open into a rainy window", "Live rain overlay, frost, and tappable drops", "Optional rain sound, haptics, and a breathing ring", "Session lengths: 1 min, 2 min, 5 min, or Stay", "Gentle end card: “That's enough.” Then Another 2 min, Change window, or Done", "Three free windows: Night rain, Morning, Forest", "Optional one-time Quiet Windows unlocks 22 extra scenes"], "featuresTitle": "Highlights", "aboutTitle": "About", "publishedBy": "Published by", "privacy": "Privacy policy", "allApps": "All apps", "brandTagline": "iOS & Android apps", "support": "Support", "watchVideo": "Watch on YouTube", "youtube": "YouTube", "comingSoon": "Coming soon", "downloadOn": "Download on the", "getItOn": "Get it on", "opening": "Opening the store…"}, "zh-Hans": {"name": "雨歇", "blurb": "一扇安静的雨窗。两分钟。没有打卡。", "category": "游戏 · 休闲", "tagline": "一扇安静的雨窗。两分钟。没有打卡。", "highlights": ["冷启动进入雨景小窗", "实时雨丝、霜感与可点雨滴", "可选雨声、触感与呼吸环", "时长：1 分钟、2 分钟、5 分钟或一直待着", "温和结束卡：“够了。”然后可再 2 分钟、换窗口或完成", "三个免费窗口：夜雨、清晨、森林", "可选一次性 Quiet Windows，解锁另 22 个场景"], "featuresTitle": "亮点", "aboutTitle": "关于", "publishedBy": "出品方", "privacy": "隐私政策", "allApps": "全部应用", "brandTagline": "iOS 与 Android 应用", "support": "支持", "watchVideo": "在 YouTube 观看", "youtube": "YouTube", "comingSoon": "即将推出", "downloadOn": "下载自", "getItOn": "获取于", "opening": "正在打开商店…"}, "iosUrl": "https://apps.apple.com/sg/app/id6807859767", "androidUrl": "https://play.google.com/store/apps/details?id=com.mobilesg.rainpause", "privacyUrl": "https://mobilesg.org/rainpause/", "shareUrl": "https://mobilesg.org/apps/rainpause/", "iosStatus": "Published", "androidStatus": "Published"}</script>
   <script>
 (function () {
   var data = JSON.parse(document.getElementById("app-data").textContent);
@@ -443,6 +463,10 @@
     if (tag) tag.textContent = L.brandTagline || "iOS & Android apps";
     var sup = document.getElementById("el-support");
     if (sup) sup.textContent = L.support || "Support";
+    var yt = document.querySelector("[data-i18n-yt]");
+    if (yt) yt.textContent = L.watchVideo || "Watch on YouTube";
+    var channel = document.getElementById("el-channel");
+    if (channel) channel.textContent = L.youtube || "YouTube";
     document.title = L.name + " — Mobile@SG";
     document.documentElement.lang = loc === "zh-Hans" ? "zh-Hans" : "en";
     var ul = document.getElementById("el-features");
