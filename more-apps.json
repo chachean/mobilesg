@@ -768,7 +768,8 @@
       },
       "featureGraphicPath": "assets/apps/feature/thinkbuddy.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/thinkbuddy.png",
-      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/thinkbuddy.png"
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/thinkbuddy.png",
+      "youtubeUrl": "https://youtu.be/ZdCLJeWULKQ"
     },
     {
       "id": "writingbuddy",
