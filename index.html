@@ -434,15 +434,17 @@
     .dot.inprocess { background: #e6b446; }
     .dot.na { background: #4a5563; }
 
-    /* Actions: always 3 equal slots (App Store | Play | Privacy) */
+    /* Actions: store buttons, plus Promo video when the app has one */
     .actions {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 0.45rem;
       margin-top: auto;
       padding-top: 0.15rem;
       width: 100%;
     }
+    .actions.cols-1 { grid-template-columns: 1fr; }
+    .actions.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -722,7 +724,7 @@
           googlePlay: "Google Play",
           appPage: "App page",
           comingSoon: "Coming soon",
-          privacy: "Privacy",
+          promo: "Promo video",
           platformStatus: "Platform status",
           loadErrorPrefix: "Could not load the app catalog. Open this site via a local server (e.g. python3 -m http.server) or deploy to GitHub Pages. Catalog URL:",
           title: "Mobile@SG — Apps",
@@ -770,7 +772,7 @@
           googlePlay: "Google Play",
           appPage: "应用页",
           comingSoon: "即将推出",
-          privacy: "隐私",
+          promo: "宣传视频",
           platformStatus: "平台状态",
           loadErrorPrefix: "无法加载应用目录。请通过本地服务器打开本站（例如 python3 -m http.server）或部署到 GitHub Pages。目录地址：",
           title: "Mobile@SG — 应用",
@@ -1063,6 +1065,10 @@
           shareHref = shareHref + sep + "lang=" + langQ;
         }
         // No separate "App page" button (keeps actions on one row). Icon + title open the share card.
+        var promoBtn = app.youtubeUrl
+          ? '<a class="btn primary" href="' + esc(app.youtubeUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t("promo")) + "</a>"
+          : "";
+        var actionCols = (hasIos ? 1 : 0) + (hasAndroid ? 1 : 0) + (app.youtubeUrl ? 1 : 0);
         var actions =
           storeBtn(t("appStore"), appStore, iosClickable, iosClickable, {
             hide: !hasIos,
@@ -1072,9 +1078,7 @@
             hide: !hasAndroid,
             comingSoon: hasAndroid && androidStatus === "InProcess"
           }) +
-          (app.privacyUrl
-            ? '<a class="btn primary" href="' + esc(resolveUrl(app.privacyUrl)) + '">' + esc(t("privacy")) + "</a>"
-            : '<span class="btn disabled" aria-disabled="true">' + esc(t("privacy")) + "</span>");
+          promoBtn;
 
         var dataStatus = [
           hasIos && iosStatus ? "ios:" + iosStatus : "ios:na",
@@ -1110,7 +1114,7 @@
             "</ul>" +
             '<div class="meta-row">' + chips.join("") + "</div>" +
             /* package / bundle id intentionally not shown on the card */
-            '<div class="actions">' + actions + "</div>" +
+            '<div class="actions cols-' + actionCols + '">' + actions + "</div>" +
           "</article>"
         );
       }
