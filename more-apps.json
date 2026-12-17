@@ -147,7 +147,8 @@
       ],
       "featureGraphicPath": "assets/apps/feature/sudoku.png",
       "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/sudoku.png",
-      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/sudoku.png"
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/sudoku.png",
+      "youtubeUrl": "https://youtu.be/bzL7x4FUqWM"
     },
     {
       "id": "pixelcolor",
