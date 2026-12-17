@@ -93,7 +93,7 @@
     {
       "id": "sudoku",
       "name": "Sudoku Mix",
-      "blurb": "Colorful Sudoku with numbers, ABC, symbols & Mix modes. 4×4 → 9×9 → 16×16, daily challenge, hints & stats.",
+      "blurb": "Colorful Sudoku with numbers, ABC, symbols, and Mix. 4×4, 9×9, and 16×16, plus a daily puzzle.",
       "category": "Games · Puzzle",
       "status": {
         "ios": "InProcess",
@@ -107,14 +107,16 @@
       "locales": {
         "zh-Hans": {
           "name": "数独混合",
-          "blurb": "多彩数独：数字、ABC、符号与混合模式。4×4 → 9×9 → 16×16，每日挑战、提示与成就统计。",
+          "blurb": "多彩数独：数字、ABC、符号与混合。4×4、9×9、16×16，以及每日一题。",
           "category": "游戏 · 益智",
           "tags": [],
           "highlights": [
-            "数字、ABC、符号与混合模式",
-            "4×4、9×9、16×16，逐步解锁",
-            "每日挑战与可选排行榜",
-            "智能提示、笔记、撤销与续玩",
+            "数字、ABC、符号与混合",
+            "4×4、9×9、16×16，一开始就能选",
+            "4×4 与 9×9 可加对角线、计算、锁定",
+            "每日 9×9 与排行榜",
+            "提示、笔记、撤销与续玩",
+            "星星与成就",
             "英文与简体中文",
             "免费（含广告）"
           ]
@@ -134,10 +136,12 @@
       "featured": true,
       "shareUrl": "/apps/sudoku/",
       "highlights": [
-        "Numbers, ABC, Symbols & Mix modes",
-        "4×4, 9×9, 16×16 with unlock progression",
-        "Daily challenge and optional leaderboard",
-        "Smart hints, notes, undo, and resume",
+        "Numbers, ABC, Symbols, and Mix",
+        "4×4, 9×9, and 16×16 from the first game",
+        "Diagonals, Calculation, and Lock on 4×4 and 9×9",
+        "Daily 9×9 and a leaderboard",
+        "Hints, notes, undo, and resume",
+        "Stars and achievements",
         "English & Simplified Chinese",
         "Free with ads"
       ],
