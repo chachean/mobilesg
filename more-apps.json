@@ -388,6 +388,7 @@
     },
     {
       "id": "totomatch",
+      "shareSlug": "totomatch",
       "name": "TOTO Match",
       "blurb": "Scan Singapore Pools TOTO tickets from photos (up to 4 per shot), match official draws & prize groups, track My matches.",
       "category": "Utilities",

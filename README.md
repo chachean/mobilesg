@@ -120,6 +120,7 @@ In-app: use the app’s UI language (`en` / `zh-Hans` only for this catalog).
 | `blurb` | string | One short description (**English**) |
 | `category` | string | Chip label (**English**) |
 | `shareUrl` | string | Canonical share page, e.g. `/apps/stocksg/` (not raw store links) |
+| `shareSlug` | string? | Optional. Opts this app into [app share links](#app-share-links). Must match `^[a-z0-9]{2,30}$`. Omitted apps are left out. |
 | `tagline` | string? | Optional shorter line on the share card (defaults to `blurb`) |
 | `ogImageUrl` | string? | Open Graph image (defaults to feature graphic, then icon) |
 | `featureGraphicUrl` / `featureGraphicPath` | string? | Play Store feature graphic 1024×500 — used as share-card banner + OG |
@@ -206,6 +207,22 @@ https://mobilesg.org/more-apps.json
 ```
 
 Suggested app cache TTL: **12–24 hours** (still refresh when opening Settings / More apps if stale).
+
+## App share links
+
+One website route covers every app. A new app does not need a website code change. Add `"shareSlug"` on its catalog entry.
+
+| Public URL | What it does |
+|------------|----------------|
+| `https://mobilesg.org/s/{slug}/{code}` | Fetches `https://{slug}-api.mobilesg.org/s/{code}` and returns that HTML with the same status |
+| `https://mobilesg.org/.well-known/apple-app-site-association` | Merges each opted-in app’s AASA. Paths `/s/*` become `/s/{slug}/*` |
+| `https://mobilesg.org/.well-known/assetlinks.json` | Concatenates each opted-in app’s Android statements. Empty fingerprint lists are dropped |
+
+`slug` is `^[a-z0-9]{2,30}$` and `code` is `^[A-Za-z0-9]{4,32}$`. Anything else is a plain 404. The fetch goes only to `{slug}-api.mobilesg.org`, with a 5 second timeout and no client headers or cookies. If that host does not answer, the share URL returns a small “Open in the app” page with status 502.
+
+The well-known files are built on each request from `more-apps.json`. They return `application/json`, status 200, no redirect, and `Cache-Control: public, max-age=3600`.
+
+TOTO Match is the first opt-in: `"shareSlug": "totomatch"`.
 
 ---
 
