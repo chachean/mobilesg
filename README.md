@@ -214,11 +214,11 @@ One website route covers every app. A new app does not need a website code chang
 
 | Public URL | What it does |
 |------------|----------------|
-| `https://mobilesg.org/s/{slug}/{code}` | 302 to `https://{slug}-api.mobilesg.org/s/{code}`. The site does not render or proxy the page |
+| `https://mobilesg.org/s/{slug}/{code}` | Fetches `https://{slug}-api.mobilesg.org/s/{code}` and returns that HTML with the same status |
 | `https://mobilesg.org/.well-known/apple-app-site-association` | Merges each opted-in app’s AASA. Paths `/s/*` become `/s/{slug}/*` |
 | `https://mobilesg.org/.well-known/assetlinks.json` | Concatenates each opted-in app’s Android statements. Empty fingerprint lists are dropped |
 
-`slug` is `^[a-z0-9]{2,30}$` and `code` is `^[A-Za-z0-9]{4,32}$`. Anything else is a plain 404. A valid slug is redirected only when that exact `shareSlug` is in the catalog. The redirect is `Cache-Control: no-store`.
+`slug` is `^[a-z0-9]{2,30}$` and `code` is `^[A-Za-z0-9]{4,32}$`. Anything else is a plain 404. The fetch is a GET to `{slug}-api.mobilesg.org` only, with a 5 second timeout and no client headers or cookies. The response keeps the upstream status and uses `Cache-Control: no-store`. If that host does not answer, the share URL returns a small “Open in the app” page with status 502.
 
 The well-known files are built on each request from `more-apps.json`. They return `application/json`, status 200, no redirect, and `Cache-Control: public, max-age=3600`.
 

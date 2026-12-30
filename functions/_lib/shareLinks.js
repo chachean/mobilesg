@@ -94,24 +94,38 @@ export function notFound() {
   });
 }
 
+export function openInAppPage() {
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Open in the app</title></head>
+<body><p>Open in the app</p></body>
+</html>`;
+  return new Response(html, {
+    status: 502,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
 export async function handleShare(context) {
   const slug = context.params.slug;
   const code = context.params.code;
   if (!validSlug(slug) || !validCode(code)) return notFound();
 
-  const catalog = await loadCatalog(context);
-  if (!shareSlugs(catalog).includes(slug)) return notFound();
+  const upstream = `${apiOrigin(slug)}/s/${code}`;
+  if (new URL(upstream).hostname !== `${slug}-api.mobilesg.org`) return notFound();
 
-  const location = `${apiOrigin(slug)}/s/${code}`;
-  if (new URL(location).hostname !== `${slug}-api.mobilesg.org`) return notFound();
-
-  return new Response(null, {
-    status: 302,
-    headers: {
-      location,
-      "cache-control": "no-store",
-    },
-  });
+  try {
+    const res = await fetchUpstream(upstream, "text/html");
+    const type = res.contentType && res.contentType.includes("text/html")
+      ? res.contentType
+      : "text/html; charset=utf-8";
+    return new Response(res.body, {
+      status: res.status,
+      headers: { "content-type": type, "cache-control": "no-store" },
+    });
+  } catch {
+    return openInAppPage();
+  }
 }
 
 export async function handleAssetLinks(context) {
