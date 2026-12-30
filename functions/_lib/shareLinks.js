@@ -105,3 +105,67 @@ export function openInAppPage() {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
   });
 }
+
+export async function handleShare(context) {
+  const slug = context.params.slug;
+  const code = context.params.code;
+  if (!validSlug(slug) || !validCode(code)) return notFound();
+
+  const upstream = `${apiOrigin(slug)}/s/${code}`;
+  if (new URL(upstream).hostname !== `${slug}-api.mobilesg.org`) return notFound();
+
+  try {
+    const res = await fetchUpstream(upstream, "text/html");
+    const type = res.contentType && res.contentType.includes("text/html")
+      ? res.contentType
+      : "text/html; charset=utf-8";
+    return new Response(res.body, {
+      status: res.status,
+      headers: { "content-type": type, "cache-control": "no-store" },
+    });
+  } catch {
+    return openInAppPage();
+  }
+}
+
+export async function handleAssetLinks(context) {
+  const catalog = await loadCatalog(context);
+  const statements = [];
+  for (const slug of shareSlugs(catalog)) {
+    try {
+      const res = await fetchUpstream(`${apiOrigin(slug)}/.well-known/assetlinks.json`, "application/json");
+      if (res.status !== 200) continue;
+      const parsed = JSON.parse(new TextDecoder().decode(res.body));
+      const list = Array.isArray(parsed) ? parsed : [];
+      for (const item of list) {
+        const prints = item?.target?.sha256_cert_fingerprints;
+        if (!Array.isArray(prints) || prints.length === 0) continue;
+        statements.push(item);
+      }
+    } catch {
+      // Skip a backend that is down. The other apps still publish.
+    }
+  }
+  return jsonResponse(statements);
+}
+
+export async function handleAasa(context) {
+  const catalog = await loadCatalog(context);
+  const details = [];
+  for (const slug of shareSlugs(catalog)) {
+    try {
+      const res = await fetchUpstream(
+        `${apiOrigin(slug)}/.well-known/apple-app-site-association`,
+        "application/json",
+      );
+      if (res.status !== 200) continue;
+      const parsed = JSON.parse(new TextDecoder().decode(res.body));
+      const rewritten = rewriteAasaPaths(parsed, slug);
+      const appDetails = rewritten?.applinks?.details;
+      if (Array.isArray(appDetails)) details.push(...appDetails);
+    } catch {
+      // Skip a backend that is down. The other apps still publish.
+    }
+  }
+  return jsonResponse({ applinks: { apps: [], details } });
+}

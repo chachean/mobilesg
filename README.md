@@ -222,6 +222,8 @@ One website route covers every app. A new app does not need a website code chang
 
 The well-known files are built on each request from `more-apps.json`. They return `application/json`, status 200, no redirect, and `Cache-Control: public, max-age=3600`.
 
+`_worker.js` serves those three paths. The `/functions` files are the same handlers. The live project does not run `/functions` on its own.
+
 TOTO Match is the first opt-in: `"shareSlug": "totomatch"`.
 
 ---

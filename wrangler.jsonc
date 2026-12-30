@@ -1,7 +1,9 @@
 {
   "name": "mobilesg",
   "compatibility_date": "2026-10-30",
+  "main": "_worker.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
   }
 }
