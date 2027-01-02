@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-30",
   "defaultLocale": "en",
   "supportedLocales": [
     "en",
@@ -883,6 +883,82 @@
         "5 lives. A life returns about every 30 minutes",
         "Premium unlocks every picture, unlimited lives, and zoom",
         "English and Simplified Chinese"
+      ]
+    },
+    {
+      "id": "popgrid",
+      "name": "PopGrid Tactics",
+      "blurb": "Snap pieces. Pop combos. Master the grid.",
+      "category": "Games · Puzzle",
+      "status": { "ios": "InProcess", "android": "InProcess" },
+      "platforms": ["ios", "android"],
+      "tags": ["Puzzle"],
+      "locales": {
+        "zh-Hans": {
+          "name": "弹格战术",
+          "blurb": "拼接方块，弹出连击，掌握棋盘。",
+          "category": "游戏 · 益智",
+          "tags": ["益智"],
+          "highlights": [
+            "按颜色拼接泡泡方块",
+            "弹出连击",
+            "掌握棋盘"
+          ]
+        }
+      },
+      "bundleId": "com.mobilesg.popgridtactics",
+      "androidPackage": "com.mobilesg.popgridtactics",
+      "iconUrl": "https://mobilesg.org/assets/apps/popgrid.png",
+      "iconPath": "assets/apps/popgrid.png",
+      "featureGraphicPath": "assets/apps/feature/popgrid.png",
+      "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/popgrid.png",
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/popgrid.png",
+      "sortOrder": 140,
+      "enabled": true,
+      "showInMobileApp": false,
+      "featured": false,
+      "shareUrl": "/apps/popgrid/",
+      "highlights": [
+        "Snap colored pop-it pieces",
+        "Pop combos",
+        "Master the grid"
+      ]
+    },
+    {
+      "id": "boltbench",
+      "name": "Bolt Bench",
+      "blurb": "Tactile workshop puzzles.",
+      "category": "Games · Puzzle",
+      "status": { "ios": "InProcess", "android": "InProcess" },
+      "platforms": ["ios", "android"],
+      "tags": ["Puzzle"],
+      "locales": {
+        "zh-Hans": {
+          "name": "螺栓工作台",
+          "blurb": "动手感的工坊谜题。",
+          "category": "游戏 · 益智",
+          "tags": ["益智"],
+          "highlights": [
+            "转动螺栓与螺丝",
+            "工坊谜题"
+          ]
+        }
+      },
+      "bundleId": "com.mobilesg.boltbench",
+      "androidPackage": "com.mobilesg.boltbench",
+      "iconUrl": "https://mobilesg.org/assets/apps/boltbench.png",
+      "iconPath": "assets/apps/boltbench.png",
+      "featureGraphicPath": "assets/apps/feature/boltbench.png",
+      "featureGraphicUrl": "https://mobilesg.org/assets/apps/feature/boltbench.png",
+      "ogImageUrl": "https://mobilesg.org/assets/apps/feature/boltbench.png",
+      "sortOrder": 150,
+      "enabled": true,
+      "showInMobileApp": false,
+      "featured": false,
+      "shareUrl": "/apps/boltbench/",
+      "highlights": [
+        "Turn bolts and screws",
+        "Workshop puzzles"
       ]
     }
   ]
